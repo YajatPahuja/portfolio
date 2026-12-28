@@ -56,12 +56,10 @@
   const sections = [
     { id: "hero", label: "Intro" },
     { id: "experience", label: "Experience" },
-    { id: "projects", label: "Projects" },
-    { id: "highlights", label: "Highlights" },
-    { id: "skills", label: "Skills" },
-    { id: "reading", label: "Reading" },
-    { id: "bookshelf", label: "Bookshelf" },
     { id: "achievements", label: "Achievements" },
+    { id: "projects", label: "Projects" },
+    { id: "skills", label: "Skills" },
+    { id: "bookshelf", label: "Bookshelf" },
   ];
 
   if (ruler) {
@@ -320,19 +318,13 @@
 
       const index = [];
       rawData.experience.forEach((e) =>
-        index.push({ type: "Experience", title: `${e.role} at ${e.company}`, desc: e.summary, href: "#experience" })
+        index.push({ type: "Experience", title: `${e.role} at ${e.company}`, desc: e.location, href: "#experience" })
       );
       (rawData.projects || []).forEach((p) =>
         index.push({ type: "Project", title: p.name, desc: `${p.subtitle} — ${p.metric_line}`, href: "#projects" })
       );
-      rawData.highlights.forEach((h) =>
-        index.push({ type: "Highlight", title: h.title, desc: `${h.metric_after} — ${h.summary}`, href: "#highlights" })
-      );
       rawData.skills.forEach((s) =>
         index.push({ type: "Skills", title: s.category, desc: s.items.map((i) => i.name).join(", "), href: "#skills" })
-      );
-      rawData.reading.forEach((r) =>
-        index.push({ type: "Paper", title: r.title, desc: `${r.authors} (${r.year}) — ${r.note}`, href: "#reading" })
       );
       rawData.bookshelf.forEach((b) =>
         index.push({ type: "Book", title: b.title, desc: `${b.author}`, href: "#bookshelf" })

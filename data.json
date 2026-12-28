@@ -7,32 +7,37 @@
     "name": "Yajat Pahuja",
     "role": "Software Engineer",
     "bio_paragraphs": [
-      "I'm joining <strong>Razorpay</strong> as a Software Engineering Intern in January 2027. Previously, I built cross-border payment APIs at <strong>Celeriz</strong> and exam proctoring and grading systems at <strong>UNIC Software Technology</strong>.",
-      "Outside internships, I built <strong>Arthrakshak</strong> (Top 30 at SEBI Global FinTech Fest) and <strong>StockPulse</strong>. Studying Computer Engineering at <strong>Thapar Institute</strong> (CGPA 8.73)."
+      "Final-year Computer Engineering student at <strong>Thapar Institute</strong> (CGPA 8.73), building payment backends and applied AI. Joining <strong>Razorpay</strong> as a Software Engineering Intern in January 2027."
     ],
     "email": "yajatpahuja@gmail.com",
     "github": "https://github.com/YajatPahuja",
     "linkedin": "https://www.linkedin.com/in/yajat-pahuja-275a30275/",
     "leetcode": "https://leetcode.com/u/yajatpahuja/"
   },
-  "recruiter_strip": [
-    { "label": "Next Role", "value": "Razorpay · Jan '27" },
-    { "label": "Celeriz", "value": "1,000+ Users" },
-    { "label": "SEBI FinTech", "value": "Top 30 / 1,000+" },
-    { "label": "LeetCode", "value": "1,900+ Knight" }
-  ],
   "experience": [
     {
-      "period": "Jan 2027 – Present",
+      "period": "From Jan 2027",
       "duration": "Incoming",
       "role": "Software Engineering Intern",
       "company": "Razorpay",
       "logo": "razorpay",
       "location": "Bengaluru, India",
       "highlight": true,
-      "summary": "Joining Razorpay in January 2027 to work on payment backend systems.",
+      "summary": "",
+      "bullets": []
+    },
+    {
+      "period": "Jun 2026 – Jul 2026",
+      "duration": "2 months",
+      "role": "Software Engineering Intern",
+      "company": "UNIC Software Technology",
+      "logo": "unic",
+      "location": "New Delhi, India",
+      "highlight": false,
+      "summary": "",
       "bullets": [
-        "Working on backend services and payment flows."
+        "Built an OpenCV proctoring service that flags <strong>5+ anomalies</strong> (gaze shift, missing face, extra person) in <strong>under 200ms</strong>.",
+        "Replaced manual MCQ grading with REST APIs backed by PostgreSQL, cutting result turnaround from <strong>hours to seconds</strong>."
       ]
     },
     {
@@ -43,24 +48,10 @@
       "logo": "celeriz",
       "location": "San Francisco, CA (Remote)",
       "highlight": false,
-      "summary": "Worked on the backend for a stablecoin cross-border payments product.",
+      "summary": "",
       "bullets": [
         "Integrated Sila Money's <strong>ACH on-ramp API</strong> behind JWT-authenticated endpoints, handling fiat-to-stablecoin transfers for <strong>1,000+ users</strong>.",
         "Built a multi-turn LangChain support agent across <strong>10+ workflows</strong>, handling <strong>500+ queries a day</strong>."
-      ]
-    },
-    {
-      "period": "Jun 2026 – Jul 2026",
-      "duration": "2 months",
-      "role": "Software Engineering Intern",
-      "company": "UNIC Software Technology",
-      "logo": "unic",
-      "location": "New Delhi, India",
-      "highlight": false,
-      "summary": "Built proctoring and automated grading pipelines for state government recruitment exams.",
-      "bullets": [
-        "Built an OpenCV proctoring service that flags <strong>5+ anomalies</strong> (gaze shift, missing face, extra person) in <strong>under 200ms</strong>.",
-        "Replaced manual MCQ grading with REST APIs backed by PostgreSQL, cutting result turnaround from <strong>hours to seconds</strong>."
       ]
     }
   ],
@@ -68,16 +59,17 @@
     {
       "id": "arthrakshak",
       "name": "Arthrakshak",
-      "version": "v1.2.0",
       "subtitle": "Trading and compliance platform built on Cloudflare Workers",
-      "metric_line": "Top 30 out of 1,000+ teams at SEBI Global FinTech Fest · <100ms API response time",
+      "metric_line": "Top 30 of 1,000+ teams at SEBI Global FinTech Fest",
       "preview": "/static/previews/arthrakshak.jpg",
-      "commits": 84,
-      "sparkline": [2, 4, 3, 6, 8, 5, 9, 10, 7, 12, 8, 6],
-      "command": "git clone https://github.com/YajatPahuja/sebi-hackathon.git",
-      "stack": ["Hono.js", "Cloudflare Workers", "JWT", "React"],
+      "stack": [
+        "Hono.js",
+        "Cloudflare Workers",
+        "JWT",
+        "React"
+      ],
       "code_url": "https://github.com/YajatPahuja/sebi-hackathon",
-      "demo_url": "https://github.com/YajatPahuja/sebi-hackathon",
+      "demo_url": null,
       "case_study": {
         "problem": "Retail trading apps often push KYC checks and fraud logging to slow batch jobs, leaving gaps during live orders.",
         "architecture": "Built the API with Hono.js on Cloudflare Workers so PAN-based KYC, JWT auth, portfolio tracking, and audit logs run close to the user.",
@@ -87,14 +79,14 @@
     {
       "id": "dit-erasure",
       "name": "Concept Erasure in DiT",
-      "version": "research",
       "subtitle": "Removing concepts from FLUX.1-dev without retraining",
-      "metric_line": "Swaps 20 of 171 nodes at generation time · 0/20 false alarms · 90% detector accuracy",
+      "metric_line": "Erases concepts with no weight changes, benchmarked against 7 baselines",
       "preview": "/static/previews/dit.jpg",
-      "commits": 48,
-      "sparkline": [2, 2, 4, 6, 5, 8, 7, 6, 5, 4, 3, 5],
-      "command": "git clone https://github.com/YajatPahuja/erasing-concepts-in-Dit.git",
-      "stack": ["PyTorch", "FLUX.1-dev", "EAP-IG"],
+      "stack": [
+        "PyTorch",
+        "FLUX.1-dev",
+        "EAP-IG"
+      ],
       "code_url": "https://github.com/YajatPahuja/erasing-concepts-in-Dit",
       "demo_url": "https://capstone-blush-mu.vercel.app/",
       "case_study": {
@@ -106,14 +98,15 @@
     {
       "id": "stockpulse",
       "name": "StockPulse",
-      "version": "v1.0.4",
       "subtitle": "Live market sentiment and backtesting engine",
-      "metric_line": "Tracks 500+ tickers in parallel · sub-second signals via Django REST and WebSockets",
+      "metric_line": "Sentiment and backtesting signals across 500+ tickers",
       "preview": "/static/previews/stockpulse.jpg",
-      "commits": 112,
-      "sparkline": [3, 5, 4, 7, 6, 9, 11, 8, 12, 10, 9, 11],
-      "command": "git clone https://github.com/YajatPahuja/StockPulse.git",
-      "stack": ["CrewAI", "Django REST", "FinBERT", "WebSockets"],
+      "stack": [
+        "CrewAI",
+        "Django REST",
+        "FinBERT",
+        "WebSockets"
+      ],
       "code_url": "https://github.com/YajatPahuja/StockPulse",
       "demo_url": null,
       "case_study": {
@@ -125,14 +118,15 @@
     {
       "id": "legalaide",
       "name": "Legal Aide",
-      "version": "v1.1.0",
       "subtitle": "4-stage hybrid search pipeline for legal documents",
-      "metric_line": "Doubled MAP from 14.4% to 28.8% and hit 44.6% NDCG@10 on AILA 2019",
+      "metric_line": "Doubled MAP (14.4% to 28.8%) on AILA 2019",
       "preview": "/static/previews/legalaide.svg",
-      "commits": 64,
-      "sparkline": [1, 3, 5, 4, 7, 8, 6, 9, 10, 7, 5, 4],
-      "command": "git clone https://github.com/YajatPahuja/LegalAide.git",
-      "stack": ["LangChain", "Cross-Encoder", "BM25", "RAG"],
+      "stack": [
+        "LangChain",
+        "Cross-Encoder",
+        "BM25",
+        "RAG"
+      ],
       "code_url": "https://github.com/YajatPahuja/LegalAide",
       "demo_url": null,
       "case_study": {
@@ -142,130 +136,72 @@
       }
     }
   ],
-  "highlights": [
-    {
-      "context": "Celeriz, 2025",
-      "metric_before": "manual",
-      "metric_after": "1,000+ users",
-      "title": "ACH on-ramp for cross-border stablecoin transfers",
-      "url": "https://github.com/YajatPahuja",
-      "summary": "Connected Sila Money's ACH on-ramp API to our backend with JWT-authenticated endpoints. Handled fiat-to-stablecoin transfers for 1,000+ users alongside a LangChain agent answering 500+ queries daily."
-    },
-    {
-      "context": "SEBI Global FinTech Fest, 2025",
-      "metric_before": "1,000+ teams",
-      "metric_after": "Top 30 · <100ms",
-      "title": "Serverless KYC and fraud checks at the edge",
-      "url": "https://github.com/YajatPahuja/sebi-hackathon",
-      "summary": "Built Arthrakshak on Hono.js and Cloudflare Workers with PAN-based KYC, fraud detection, and audit-trail logging. Kept every endpoint under 100ms and placed Top 30 out of 1,000+ teams."
-    },
-    {
-      "context": "StockPulse",
-      "metric_before": "single-feed",
-      "metric_after": "500+ tickers · <1s",
-      "title": "Parallel FinBERT sentiment and backtesting across 500+ tickers",
-      "url": "https://github.com/YajatPahuja/StockPulse",
-      "summary": "Paired CrewAI agents with FinBERT sentiment analysis over 3+ live news sources, streaming real-time signals via Django REST and WebSockets in under a second."
-    },
-    {
-      "context": "UNIC Software Technology, 2026",
-      "metric_before": "hours",
-      "metric_after": "seconds · <200ms",
-      "title": "Automated exam grading and real-time OpenCV proctoring",
-      "url": "https://github.com/YajatPahuja",
-      "summary": "Built PostgreSQL-backed REST APIs to grade large government exam batches instantly instead of waiting hours, and shipped an OpenCV proctoring service running under 200ms."
-    }
-  ],
   "skills": [
-    {
-      "category": "FinTech & Payments",
-      "items": [
-        { "name": "ACH Payments", "badge": "ACH" },
-        { "name": "Stablecoins", "badge": "USDC" },
-        { "name": "KYC & Auth", "badge": "KYC" },
-        { "name": "JWT", "badge": "JWT" },
-        { "name": "Fraud Detection", "badge": "FRD" },
-        { "name": "Audit Logging", "badge": "LOG" }
-      ]
-    },
     {
       "category": "Languages",
       "items": [
-        { "name": "Python", "badge": "Py" },
-        { "name": "TypeScript", "badge": "TS" },
-        { "name": "JavaScript", "badge": "JS" },
-        { "name": "C++", "badge": "C++" },
-        { "name": "SQL", "badge": "SQL" },
-        { "name": "R", "badge": "R" }
+        {
+          "name": "Python"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "C++"
+        },
+        {
+          "name": "SQL"
+        }
       ]
     },
     {
       "category": "Backend & Infra",
       "items": [
-        { "name": "Django REST", "badge": "dj" },
-        { "name": "FastAPI", "badge": "FA" },
-        { "name": "Hono.js", "badge": "Hn" },
-        { "name": "Node.js", "badge": "Nd" },
-        { "name": "WebSockets", "badge": "WS" },
-        { "name": "Cloudflare Workers", "badge": "CF" },
-        { "name": "Docker", "badge": "Dk" }
+        {
+          "name": "FastAPI"
+        },
+        {
+          "name": "Django REST"
+        },
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Hono.js"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Cloudflare Workers"
+        }
       ]
     },
     {
-      "category": "AI / LLM Systems",
+      "category": "AI",
       "items": [
-        { "name": "LangChain", "badge": "LC" },
-        { "name": "CrewAI", "badge": "CA" },
-        { "name": "RAG", "badge": "RAG" },
-        { "name": "FinBERT", "badge": "FB" },
-        { "name": "PyTorch", "badge": "PT" },
-        { "name": "OpenCV", "badge": "CV" }
+        {
+          "name": "PyTorch"
+        },
+        {
+          "name": "LangChain"
+        },
+        {
+          "name": "CrewAI"
+        },
+        {
+          "name": "RAG"
+        },
+        {
+          "name": "OpenCV"
+        }
       ]
-    },
-    {
-      "category": "Databases & Cloud",
-      "items": [
-        { "name": "PostgreSQL", "badge": "PG" },
-        { "name": "AWS EC2 / S3", "badge": "AWS" },
-        { "name": "MySQL", "badge": "My" },
-        { "name": "Oracle SQL", "badge": "Or" },
-        { "name": "ChromaDB", "badge": "Ch" },
-        { "name": "Git", "badge": "Git" }
-      ]
-    }
-  ],
-  "reading": [
-    {
-      "title": "FinBERT: Financial Sentiment Analysis with Pre-trained Language Models",
-      "authors": "Dogu Araci",
-      "year": "2019",
-      "tag": "FinTech NLP",
-      "url": "https://arxiv.org/abs/1908.10063",
-      "note": "Used this as the sentiment scoring layer in StockPulse."
-    },
-    {
-      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
-      "authors": "Lewis et al.",
-      "year": "2020",
-      "tag": "RAG",
-      "url": "https://arxiv.org/abs/2005.11401",
-      "note": "Baseline retrieval design we extended with reranking in Legal Aide."
-    },
-    {
-      "title": "Attention Is All You Need",
-      "authors": "Vaswani et al.",
-      "year": "2017",
-      "tag": "Transformers",
-      "url": "https://arxiv.org/abs/1706.03762",
-      "note": "Core attention mechanics used across my NLP and DiT projects."
-    },
-    {
-      "title": "Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms",
-      "authors": "Hanna, Pezzelle, Belinkov (EAP-IG)",
-      "year": "2024",
-      "tag": "Mech Interp",
-      "url": "https://arxiv.org/abs/2403.17806",
-      "note": "The circuit scoring method behind my FLUX.1-dev concept erasure pipeline."
     }
   ],
   "bookshelf": [
@@ -392,6 +328,6 @@
     "degree": "B.E. in Computer Engineering",
     "period": "Aug 2023 – Expected Jun 2027",
     "location": "Patiala, Punjab, India",
-    "highlights": "CGPA: 8.73 · LeetCode Knight (1,900+ rating, 750+ problems solved)"
+    "highlights": "CGPA 8.73 · LeetCode Knight (1,900+, 750+ problems)"
   }
 }
