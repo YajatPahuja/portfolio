@@ -90,6 +90,8 @@
   const rightPage = document.getElementById("bookRightPage");
   const putBackBtn = document.getElementById("putBookBackBtn");
 
+  const turningLeaf = document.getElementById("turningLeaf");
+
   function renderBook(animateFlip = false) {
     if (!books.length) return;
     const b = books[activeBookIdx];
@@ -101,12 +103,13 @@
     document.getElementById("bookHeaderCaps").textContent = b.title;
     document.getElementById("bookPageNum").textContent = (activePageIdx % quotes.length) + 1;
 
-    if (animateFlip && rightPage) {
-      rightPage.classList.add("flipping");
+    if (animateFlip && turningLeaf) {
+      turningLeaf.classList.remove("is-turning");
+      void turningLeaf.offsetWidth;
+      turningLeaf.classList.add("is-turning");
       setTimeout(() => {
         document.getElementById("bookQuote").textContent = quote;
-        rightPage.classList.remove("flipping");
-      }, 150);
+      }, 180);
     } else {
       document.getElementById("bookQuote").textContent = quote;
     }

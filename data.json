@@ -272,7 +272,7 @@
     {
       "id": "ddia",
       "title": "Designing Data-Intensive Applications",
-      "spine_title": "DATA-INTENSIVE APPS",
+      "spine_title": "DDIA",
       "author": "Martin Kleppmann",
       "spine_author": "KLEPPMANN",
       "color": "#ea580c",
@@ -336,7 +336,7 @@
     {
       "id": "pragmatic",
       "title": "The Pragmatic Programmer",
-      "spine_title": "PRAGMATIC PROGRAMMER",
+      "spine_title": "PRAGMATIC DEV",
       "author": "Hunt & Thomas",
       "spine_author": "HUNT",
       "color": "#14532d",
