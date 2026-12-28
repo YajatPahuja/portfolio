@@ -424,34 +424,21 @@ strong {
 }
 
 /* Org Badges (Big & Bold) */
+/* Org Badges (Extra Large, High-Contrast) */
 .org-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 10px;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   overflow: hidden;
-  padding: 6px;
+  padding: 4px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
-
-  /* Org Badges (Big, High-Contrast) */
-  .org-badge {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border: 1px solid var(--border-strong);
-    overflow: hidden;
-    padding: 6px;
-    background: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  }
 
 .org-logo-fallback {
   display: flex;
