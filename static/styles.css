@@ -40,6 +40,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -50,6 +51,7 @@ body {
   color: var(--text);
   font-size: 14.5px;
   line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -149,12 +151,14 @@ strong {
 
   /* Main Centered Column */
   .page-frame {
+    width: 100%;
     max-width: 780px;
     margin: 0 auto;
     background: var(--bg-frame);
     border-left: 1px solid var(--border);
     border-right: 1px solid var(--border);
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   /* Hero */
@@ -419,18 +423,20 @@ strong {
     border-bottom: 1px dashed var(--border);
   }
 
-  /* Org Badges (Big & Bold) */
+  /* Org Badges (Big, High-Contrast) */
   .org-badge {
-    width: 52px;
-    height: 52px;
-    border-radius: 10px;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     overflow: hidden;
     padding: 6px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
 
   .org-logo-img {
@@ -447,9 +453,8 @@ strong {
   }
 
   .org-razorpay {
-    background: rgba(59, 130, 246, 0.14);
-    color: #60a5fa;
-    border-color: rgba(59, 130, 246, 0.35);
+    background: #ffffff;
+    border-color: rgba(59, 130, 246, 0.45);
   }
 
   .org-celeriz {
@@ -459,38 +464,33 @@ strong {
   }
 
   .org-unic {
-    background: rgba(161, 161, 170, 0.1);
+    background: rgba(161, 161, 170, 0.12);
     color: #d4d4d8;
   }
 
   .org-thapar {
-    background: rgba(245, 158, 11, 0.12);
-    color: #fbbf24;
-    border-color: rgba(245, 158, 11, 0.3);
+    background: #ffffff;
+    border-color: rgba(245, 158, 11, 0.4);
   }
 
   .org-nvidia {
-    background: rgba(118, 185, 0, 0.14);
-    color: #84cc16;
-    border-color: rgba(118, 185, 0, 0.35);
+    background: #ffffff;
+    border-color: rgba(118, 185, 0, 0.45);
   }
 
   .org-microsoft {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
-    border-color: rgba(56, 189, 248, 0.3);
+    background: #ffffff;
+    border-color: rgba(56, 189, 248, 0.4);
   }
 
   .org-sebi {
-    background: rgba(250, 204, 21, 0.12);
-    color: #facc15;
-    border-color: rgba(250, 204, 21, 0.3);
+    background: #ffffff;
+    border-color: rgba(250, 204, 21, 0.45);
   }
 
   .org-brainwave {
-    background: rgba(168, 85, 247, 0.14);
-    color: #c084fc;
-    border-color: rgba(168, 85, 247, 0.3);
+    background: #ffffff;
+    border-color: rgba(168, 85, 247, 0.45);
   }
 
   .org-mnit {
@@ -563,6 +563,11 @@ strong {
       grid-template-columns: 1fr;
       gap: 8px;
     }
+  }
+
+  .exp-main,
+  .project-body {
+    min-width: 0;
   }
 
   /* Selected Projects */
@@ -726,7 +731,8 @@ strong {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     font-size: 12.5px;
   }
 
@@ -1426,4 +1432,50 @@ strong {
   .cs-block p {
     font-size: 13.5px;
     color: var(--text-muted);
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 640px) {
+    .hero-body {
+      padding: 0 16px 24px;
+    }
+
+    .section-band,
+    .section-content,
+    .site-footer {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .banner-wrap {
+      height: 150px;
+    }
+
+    .avatar-img {
+      width: 78px;
+      height: 78px;
+    }
+
+    .avatar-row {
+      margin-top: -39px;
+    }
+
+    .open-book {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .book-spine-crease {
+      height: 8px;
+      width: 100%;
+    }
+
+    .book-page {
+      padding: 18px 16px;
+      gap: 12px;
+    }
+
+    .ach-card {
+      align-items: flex-start;
+    }
   }

@@ -85,6 +85,25 @@
       }
     },
     {
+      "id": "dit-erasure",
+      "name": "Concept Erasure in DiT",
+      "version": "research",
+      "subtitle": "Removing concepts from FLUX.1-dev without retraining",
+      "metric_line": "Swaps 20 of 171 nodes at generation time · 0/20 false alarms · 90% detector accuracy",
+      "preview": "/static/previews/dit.jpg",
+      "commits": 48,
+      "sparkline": [2, 2, 4, 6, 5, 8, 7, 6, 5, 4, 3, 5],
+      "command": "git clone https://github.com/YajatPahuja/erasing-concepts-in-Dit.git",
+      "stack": ["PyTorch", "FLUX.1-dev", "EAP-IG"],
+      "code_url": "https://github.com/YajatPahuja/erasing-concepts-in-Dit",
+      "demo_url": "https://capstone-blush-mu.vercel.app/",
+      "case_study": {
+        "problem": "Fine-tuning Diffusion Transformers to remove unwanted concepts is slow and hurts general image quality.",
+        "architecture": "Traced where FLUX.1-dev (12B) draws target concepts using EAP-IG edge scoring across 152 image-stream nodes, patching only 20 of 171 nodes at generation time.",
+        "impact": "Zero weight changes, 0/20 false alarms on everyday prompts, 90% in-model detector accuracy, and benchmarked against 7 baselines."
+      }
+    },
+    {
       "id": "stockpulse",
       "name": "StockPulse",
       "version": "v1.0.4",
@@ -120,25 +139,6 @@
         "problem": "Fixed-size chunking splits legal arguments mid-reasoning, which breaks multi-hop statute and precedent retrieval.",
         "architecture": "Created a 13-role rhetorical chunking taxonomy with NER-scrubbed BM25 tokenization and a 4-stage pipeline (BM25 → dense → RRF → cross-encoder reranking) over 2,000+ documents.",
         "impact": "Doubled MAP from 14.4% to 28.8%, raised statute retrieval MAP by 3.4%, and reached 44.6% NDCG@10 on AILA 2019."
-      }
-    },
-    {
-      "id": "dit-erasure",
-      "name": "Concept Erasure in DiT",
-      "version": "research",
-      "subtitle": "Removing concepts from FLUX.1-dev without retraining",
-      "metric_line": "Tested against 7 baselines on I2P (4,703 prompts), Ring-A-Bell, MMA-Diffusion & COCO-5K",
-      "preview": "/static/previews/dit.svg",
-      "commits": 48,
-      "sparkline": [2, 2, 4, 6, 5, 8, 7, 6, 5, 4, 3, 5],
-      "command": "git clone https://github.com/YajatPahuja/erasing-concepts-in-Dit.git",
-      "stack": ["PyTorch", "FLUX.1-dev", "EAP-IG"],
-      "code_url": "https://github.com/YajatPahuja/erasing-concepts-in-Dit",
-      "demo_url": null,
-      "case_study": {
-        "problem": "Fine-tuning Diffusion Transformers to remove unwanted concepts is slow and hurts general image quality.",
-        "architecture": "Used EAP-IG edge scoring across 25 prompts and all timesteps to find and ablate only the attention subgraphs responsible for the target concept.",
-        "impact": "Benchmarked against 7 baselines (ShieldGemma, Llama Guard 3, SAEUron) across 4 standard datasets without full fine-tuning."
       }
     }
   ],
