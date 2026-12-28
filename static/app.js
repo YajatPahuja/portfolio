@@ -51,26 +51,61 @@
     });
   }
 
-  // Left-edge scroll-progress ruler
+  // Left-edge scroll-progress ruler with section labels & direct jump
   const ruler = document.getElementById("scrollRuler");
-  const tickCount = 15;
+  const sections = [
+    { id: "hero", label: "Intro" },
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "highlights", label: "Highlights" },
+    { id: "skills", label: "Skills" },
+    { id: "reading", label: "Reading" },
+    { id: "bookshelf", label: "Bookshelf" },
+    { id: "achievements", label: "Achievements" },
+  ];
+
   if (ruler) {
-    for (let i = 0; i < tickCount; i++) {
-      const tick = document.createElement("div");
-      tick.className = "ruler-tick";
-      tick.addEventListener("click", () => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo({ top: (i / (tickCount - 1)) * docH, behavior: "smooth" });
+    const items = [];
+    sections.forEach((sec, sIdx) => {
+      // Major tick for section
+      const item = document.createElement("div");
+      item.className = "ruler-item is-major";
+      item.setAttribute("data-target", sec.id);
+      item.innerHTML = `<div class="ruler-tick"></div><span class="ruler-tooltip">${sec.label}</span>`;
+      item.addEventListener("click", () => {
+        items.forEach((el) => el.classList.remove("show-label"));
+        item.classList.add("show-label");
+        const target = document.getElementById(sec.id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => item.classList.remove("show-label"), 1600);
       });
-      ruler.appendChild(tick);
-    }
+      ruler.appendChild(item);
+      items.push(item);
+
+      // Minor tick between sections
+      if (sIdx < sections.length - 1) {
+        const minor = document.createElement("div");
+        minor.className = "ruler-item";
+        minor.innerHTML = `<div class="ruler-tick"></div><span class="ruler-tooltip">${sec.label}</span>`;
+        minor.addEventListener("click", () => {
+          const target = document.getElementById(sec.id);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        ruler.appendChild(minor);
+      }
+    });
 
     const updateRuler = () => {
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
-      const activeIdx = Math.round(ratio * (tickCount - 1));
-      ruler.querySelectorAll(".ruler-tick").forEach((t, idx) => {
-        t.classList.toggle("active", idx === activeIdx);
+      const scrollPos = window.scrollY + window.innerHeight * 0.3;
+      let activeId = sections[0].id;
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id);
+        if (el && el.offsetTop <= scrollPos) {
+          activeId = sec.id;
+        }
+      }
+      items.forEach((item) => {
+        item.classList.toggle("active", item.getAttribute("data-target") === activeId);
       });
     };
 

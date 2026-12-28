@@ -50,7 +50,7 @@ a { color: inherit; text-decoration: none; }
 strong { color: var(--text); font-weight: 600; }
 .muted { color: var(--text-muted); }
 
-/* Left Scroll Ruler */
+/* Left Scroll Ruler with Interactive Section Labels */
 .scroll-ruler {
   position: fixed;
   left: 16px;
@@ -58,21 +58,67 @@ strong { color: var(--text); font-weight: 600; }
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   z-index: 40;
 }
 
-.ruler-tick {
-  width: 14px;
-  height: 1.5px;
-  background: var(--border-strong);
-  transition: width 0.2s ease, background-color 0.2s ease;
+.ruler-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 12px;
   cursor: pointer;
 }
 
-.ruler-tick.active {
+.ruler-tick {
+  width: 12px;
+  height: 1.5px;
+  background: var(--border-strong);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.ruler-item.is-major .ruler-tick {
+  width: 18px;
+}
+
+.ruler-item:hover .ruler-tick,
+.ruler-item.active .ruler-tick {
   width: 28px;
   background: var(--text);
+}
+
+.ruler-tooltip {
+  position: absolute;
+  left: 38px;
+  background: #f4f4f5;
+  color: #09090b;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.ruler-tooltip::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: #f4f4f5;
+}
+
+.ruler-item:hover .ruler-tooltip,
+.ruler-item.show-label .ruler-tooltip {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 @media (max-width: 900px) { .scroll-ruler { display: none; } }
@@ -314,6 +360,12 @@ strong { color: var(--text); font-weight: 600; }
 
 /* Highlights */
 .highlight-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; }
+.highlight-context-wrap { display: inline-flex; align-items: center; gap: 7px; }
+.mini-org-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
+.org-dot-1 { background: #34d399; }
+.org-dot-2 { background: #facc15; }
+.org-dot-3 { background: #60a5fa; }
+.org-dot-4 { background: #a1a1aa; }
 .highlight-context { color: var(--text-dim); }
 .highlight-metrics { font-family: "JetBrains Mono", monospace; font-size: 12px; white-space: nowrap; }
 .metric-old { color: var(--text-dim); text-decoration: line-through; }

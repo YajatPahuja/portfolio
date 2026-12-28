@@ -110,11 +110,11 @@
             <div class="exp-company-head">
               <div class="org-badge org-{{ exp.logo }}">
                 {% if exp.logo == "razorpay" %}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2L6 13.5h5.5L9.5 22l9-12H13l1.5-8z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14.8 2L9.6 13.8h4.2L11.2 22l7.6-12.2h-4.4L14.8 2z" fill="#3395FF"/><path d="M9.6 13.8L5.2 22h4.6l1.4-8.2H9.6z" fill="#072654"/></svg>
                 {% elif exp.logo == "celeriz" %}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
                 {% else %}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" stroke-width="2"><path d="M4 5v8a8 8 0 0 0 16 0V5"/><path d="M9 5v7a3 3 0 0 0 6 0V5"/></svg>
                 {% endif %}
               </div>
               <div>
@@ -196,7 +196,10 @@
         {% for item in data.highlights %}
         <article class="highlight-row {% if loop.index > 3 %}is-hidden extra-highlight{% endif %} {% if not loop.last %}has-divider{% endif %}">
           <div class="highlight-top">
-            <span class="highlight-context">{{ item.context }}</span>
+            <span class="highlight-context-wrap">
+              <span class="mini-org-dot org-dot-{{ loop.index }}"></span>
+              <span class="highlight-context">{{ item.context }}</span>
+            </span>
             <span class="highlight-metrics">
               <span class="metric-old">{{ item.metric_before }}</span>
               <span class="metric-to">to</span>
@@ -338,15 +341,15 @@
           <div class="ach-card">
             <div class="org-badge org-{{ ach.badge }}">
               {% if ach.badge == "nvidia" %}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2.5 12c2.8-4.5 6.3-6.5 10.5-6.5 4 0 7.2 2 8.5 6.5-1.3 4.5-4.5 6.5-8.5 6.5-4.2 0-7.7-2-10.5-6.5z" stroke="#76B900" stroke-width="2"/><path d="M7.5 12c1.4-2.2 3.3-3.2 5.5-3.2 2.3 0 4 1 5 3.2-1 2.2-2.7 3.2-5 3.2-2.2 0-4.1-1-5.5-3.2z" fill="#76B900"/></svg>
               {% elif ach.badge == "microsoft" %}
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg>
               {% elif ach.badge == "sebi" %}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
               {% elif ach.badge == "brainwave" %}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
               {% else %}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
               {% endif %}
             </div>
             <div class="ach-body">
