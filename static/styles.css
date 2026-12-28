@@ -90,7 +90,6 @@ strong {
 }
 
 .ruler-tick {
-  width: 14px;
   width: 12px;
   height: 1.5px;
   background: var(--border-strong);
@@ -98,10 +97,9 @@ strong {
   cursor: pointer;
 }
 
-.ruler-tick.active {
-  .ruler-item.is-major .ruler-tick {
-    width: 18px;
-  }
+.ruler-item.is-major .ruler-tick {
+  width: 18px;
+}
 
   .ruler-item:hover .ruler-tick,
   .ruler-item.active .ruler-tick {
