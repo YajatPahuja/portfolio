@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ data.meta.title }}</title>
+  <meta name="description" content="{{ data.meta.description }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Left-edge scroll-progress ruler -->
+  <aside class="scroll-ruler" id="scrollRuler" aria-hidden="true"></aside>
+
+  <main class="page-frame">
+    <!-- Hero Card -->
+    <section class="hero-section" id="hero">
+      <div class="banner-wrap">
+        <img src="/static/banner.svg" alt="Topographic contour banner" class="banner-img" />
+      </div>
+
+      <div class="hero-body">
+        <div class="avatar-row">
+          <img src="/static/avatar.svg" alt="{{ data.hero.name }}" class="avatar-img" />
+        </div>
+
+        <div class="hero-header">
+          <div>
+            <h1 class="hero-name">{{ data.hero.name }}</h1>
+            <p class="hero-role">{{ data.hero.role }}</p>
+          </div>
+          <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-bio">
+          {% for p in data.hero.bio_paragraphs %}
+          <p>{{ p | safe }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="action-row">
+          <div class="email-split">
+            <a href="mailto:{{ data.hero.email }}" class="btn btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Send an email
+            </a>
+            <button class="btn btn-primary btn-copy" id="copyEmailBtn" data-email="{{ data.hero.email }}" title="Copy email address" aria-label="Copy email">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+
+          <a href="/resume" target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Résumé
+          </a>
+
+          <a href="{{ data.hero.github }}" target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+
+          <a href="{{ data.hero.linkedin }}" target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+
+          <a href="{{ data.hero.leetcode }}" target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            LeetCode
+          </a>
+        </div>
+
+        <button class="search-trigger" id="openSearchBtn">
+          <span class="search-dot"></span>
+          <span class="search-label">Search or ask about my work</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-band">
+        <h2>Experience</h2>
+      </div>
+      <div class="section-content">
+        {% for exp in data.experience %}
+        <article class="exp-row {% if not loop.last %}has-divider{% endif %}">
+          <div class="exp-meta">
+            <div class="exp-period">{{ exp.period }}</div>
+            <div class="exp-duration {% if exp.highlight %}badge-accent{% endif %}">{{ exp.duration }}</div>
+          </div>
+          <div class="exp-main">
+            <h3>{{ exp.role }} <span class="muted">at</span> <span class="company-name">{{ exp.company }}</span></h3>
+            <div class="exp-location">{{ exp.location }}</div>
+            <p class="exp-summary">{{ exp.summary }}</p>
+            <ul class="exp-bullets">
+              {% for b in exp.bullets %}
+              <li>{{ b | safe }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Engineering Highlights -->
+    <section id="highlights">
+      <div class="section-band">
+        <h2>Engineering Highlights</h2>
+      </div>
+      <div class="section-content">
+        {% for item in data.highlights %}
+        <article class="highlight-row {% if loop.index > 3 %}is-hidden extra-highlight{% endif %} {% if not loop.last %}has-divider{% endif %}">
+          <div class="highlight-top">
+            <span class="highlight-context">{{ item.context }}</span>
+            <span class="highlight-metrics">
+              <span class="metric-old">{{ item.metric_before }}</span>
+              <span class="metric-to">to</span>
+              <span class="metric-new">{{ item.metric_after }}</span>
+            </span>
+          </div>
+          <h3 class="highlight-title">
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+          </h3>
+          <p class="highlight-summary">{{ item.summary }}</p>
+        </article>
+        {% endfor %}
+
+        {% if data.highlights | length > 3 %}
+        <div class="view-more-wrap">
+          <button class="btn btn-secondary btn-sm" id="toggleHighlightsBtn" data-count="{{ (data.highlights | length) - 3 }}">
+            View {{ (data.highlights | length) - 3 }} more
+          </button>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-band">
+        <h2>Skills</h2>
+      </div>
+      <div class="section-content skills-wrap">
+        {% for group in data.skills %}
+        <div class="skill-group">
+          <div class="skill-category">{{ group.category }}</div>
+          <div class="skill-pills">
+            {% for item in group["items"] %}
+            <span class="skill-pill">
+              <span class="pill-badge">{{ item.badge }}</span>
+              {{ item.name }}
+            </span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Reading (Papers) -->
+    <section id="reading">
+      <div class="section-band">
+        <h2>Reading · Papers</h2>
+      </div>
+      <div class="section-content">
+        {% for paper in data.reading %}
+        <article class="reading-row {% if not loop.last %}has-divider{% endif %}">
+          <div class="reading-top">
+            <a href="{{ paper.url }}" target="_blank" rel="noopener" class="reading-title">{{ paper.title }}</a>
+            <span class="tag-pill">{{ paper.tag }}</span>
+          </div>
+          <div class="reading-meta">{{ paper.authors }} · {{ paper.year }}</div>
+          <p class="reading-note">{{ paper.note }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Bookshelf -->
+    <section id="bookshelf">
+      <div class="section-band">
+        <h2>Bookshelf</h2>
+      </div>
+      <div class="section-content">
+        <div class="books-grid">
+          {% for book in data.bookshelf %}
+          <article class="book-card">
+            <div class="book-top">
+              <span class="book-title">{{ book.title }}</span>
+              <span class="tag-pill">{{ book.tag }}</span>
+            </div>
+            <div class="book-author">{{ book.author }}</div>
+            <p class="book-note">{{ book.note }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Education -->
+    <section id="achievements">
+      <div class="section-band">
+        <h2>Achievements &amp; Education</h2>
+      </div>
+      <div class="section-content">
+        <div class="edu-card has-divider">
+          <div class="edu-top">
+            <div>
+              <h3>{{ data.education.school }}</h3>
+              <p class="edu-degree">{{ data.education.degree }}</p>
+            </div>
+            <div class="edu-right">
+              <div>{{ data.education.period }}</div>
+              <div class="muted">{{ data.education.location }}</div>
+            </div>
+          </div>
+          <p class="edu-highlights">{{ data.education.highlights }}</p>
+        </div>
+
+        <ul class="ach-list">
+          {% for ach in data.achievements %}
+          <li>
+            <span class="ach-title">{{ ach.title }}</span>
+            <span class="muted">· {{ ach.event }} · {{ ach.detail }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>{{ data.hero.name }} · Built with Python &amp; FastAPI</span>
+      <span><a href="mailto:{{ data.hero.email }}">{{ data.hero.email }}</a></span>
+    </footer>
+  </main>
+
+  <!-- Command Palette Search Modal -->
+  <div class="modal-backdrop is-hidden" id="searchModal" role="dialog" aria-modal="true" aria-label="Search portfolio">
+    <div class="modal-box">
+      <div class="modal-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search Razorpay, FinTech, ACH, StockPulse, Python, papers..." autocomplete="off" />
+        <button class="modal-esc" id="closeSearchBtn">ESC</button>
+      </div>
+      <div class="modal-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script id="portfolio-data" type="application/json">{{ data | tojson }}</script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

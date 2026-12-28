@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "title": "Yajat Pahuja — FinTech & AI Software Engineer",
+    "description": "Computer Engineering @ Thapar '27 · Incoming SWE Intern @ Razorpay (Jan 2027). Building payment systems, KYC infrastructure, and multi-agent AI."
+  },
+  "hero": {
+    "name": "Yajat Pahuja",
+    "role": "Software Engineer · FinTech & AI",
+    "bio_paragraphs": [
+      "Incoming Software Engineering Intern at <strong>Razorpay</strong> (Jan 2027). I've built cross-border payment backends at <strong>Celeriz</strong> and real-time evaluation systems at <strong>UNIC Software Technology</strong>, and I created <strong>Arthrakshak</strong> and <strong>StockPulse</strong>.",
+      "Focused on FinTech infrastructure, payments, and applied AI. Based in India, studying Computer Engineering at <strong>Thapar Institute</strong> (CGPA 8.73)."
+    ],
+    "email": "yajatpahuja@gmail.com",
+    "github": "https://github.com/YajatPahuja",
+    "linkedin": "https://www.linkedin.com/in/yajat-pahuja-275a30275/",
+    "leetcode": "https://leetcode.com/u/yajatpahuja/"
+  },
+  "experience": [
+    {
+      "period": "Jan 2027 – Present",
+      "duration": "Incoming",
+      "role": "Software Engineering Intern",
+      "company": "Razorpay",
+      "location": "Bengaluru, India",
+      "highlight": true,
+      "summary": "Joining Razorpay's engineering team in January 2027 to build scalable FinTech and payment infrastructure.",
+      "bullets": [
+        "Working in the FinTech payments ecosystem on high-reliability backend services and developer-facing financial flows."
+      ]
+    },
+    {
+      "period": "Feb 2025 – Jul 2025",
+      "duration": "6 months",
+      "role": "AI & Backend Developer",
+      "company": "Celeriz",
+      "location": "San Francisco, CA (Remote)",
+      "highlight": false,
+      "summary": "Built payment rails and conversational automation for a stablecoin-based cross-border payments platform.",
+      "bullets": [
+        "Secured JWT-authenticated endpoints serving <strong>1,000+ users</strong> by integrating Sila Money's <strong>ACH on-ramp API</strong> into a stablecoin cross-border payments platform.",
+        "Powered <strong>500+ daily queries</strong> across <strong>10+ prompt workflows</strong> via a context-aware, multi-turn LangChain conversational agent."
+      ]
+    },
+    {
+      "period": "Jun 2026 – Jul 2026",
+      "duration": "2 months",
+      "role": "Software Engineering Intern",
+      "company": "UNIC Software Technology",
+      "location": "New Delhi, India",
+      "highlight": false,
+      "summary": "Engineered real-time computer vision proctoring and automated grading pipelines for state-level government recruitment exams.",
+      "bullets": [
+        "Detected <strong>5+ behavioral anomalies</strong> (gaze deviation, face absence, unauthorized persons) in real time at <strong>&lt;200ms latency</strong> using OpenCV.",
+        "Cut MCQ result turnaround from <strong>hours to near-instant</strong> by building automated RESTful evaluation APIs on PostgreSQL."
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "context": "Celeriz, 2025",
+      "metric_before": "manual",
+      "metric_after": "1,000+ users",
+      "title": "ACH on-ramp & stablecoin cross-border payment rails",
+      "url": "https://github.com/YajatPahuja",
+      "summary": "Integrated Sila Money's ACH on-ramp API with strict JWT-authenticated endpoints, enabling reliable fiat-to-stablecoin cross-border settlement for over 1,000 users alongside a 500+ query/day LangChain support agent."
+    },
+    {
+      "context": "SEBI Global FinTech Fest, 2025",
+      "metric_before": "1,000+ teams",
+      "metric_after": "Top 30 · <100ms",
+      "title": "Arthrakshak: Serverless KYC & fraud-aware trading at the edge",
+      "url": "https://github.com/YajatPahuja/sebi-hackathon",
+      "summary": "Built a serverless trading platform on Hono.js and Cloudflare Workers with PAN-based KYC, JWT auth, real-time portfolio tracking, fraud detection, and audit-trail logging—pitched directly to SEBI, BSE, and NSDL executives."
+    },
+    {
+      "context": "FinTech & Multi-Agent AI",
+      "metric_before": "single-feed",
+      "metric_after": "500+ tickers · <1s",
+      "title": "StockPulse: Dual-layer FinBERT + CrewAI trading signal engine",
+      "url": "https://github.com/YajatPahuja/StockPulse",
+      "summary": "Architected a CrewAI multi-agent system operating in parallel across 500+ tickers, combining FinBERT sentiment from 3+ live financial news sources with quantitative backtesting over Django REST and WebSockets."
+    },
+    {
+      "context": "UNIC Software Technology, 2026",
+      "metric_before": "hours",
+      "metric_after": "near-instant · <200ms",
+      "title": "Real-time exam proctoring & automated PostgreSQL evaluation",
+      "url": "https://github.com/YajatPahuja",
+      "summary": "Replaced manual scoring across large-scale government candidate batches with automated RESTful evaluation APIs and deployed an OpenCV proctoring module flagging 5+ anomalies under 200ms."
+    },
+    {
+      "context": "Legal Tech RAG",
+      "metric_before": "MAP 14.4%",
+      "metric_after": "28.8% · 44.6% NDCG@10",
+      "title": "Legal Aide: 4-stage hybrid retrieval with rhetorical chunking",
+      "url": "https://github.com/YajatPahuja/LegalAide",
+      "summary": "Designed a 4-stage pipeline (BM25 → dense → hybrid RRF → cross-encoder reranking) with a 13-role rhetorical chunking taxonomy over 2,000+ legal documents, doubling MAP on AILA 2019."
+    },
+    {
+      "context": "Generative AI Safety",
+      "metric_before": "full fine-tune",
+      "metric_after": "0-retrain · 7 baselines",
+      "title": "Concept Erasure in Diffusion Transformers (FLUX.1-dev)",
+      "url": "https://github.com/YajatPahuja/erasing-concepts-in-Dit",
+      "summary": "Built a 4-phase EAP-IG circuit discovery pipeline across 25 prompts × all timesteps to isolate and erase target concepts in DiT attention subgraphs, benchmarked against 7 baselines."
+    }
+  ],
+  "skills": [
+    {
+      "category": "FinTech & Payments",
+      "items": [
+        { "name": "ACH Payments", "badge": "ACH" },
+        { "name": "Stablecoins", "badge": "USDC" },
+        { "name": "KYC & Auth", "badge": "KYC" },
+        { "name": "JWT", "badge": "JWT" },
+        { "name": "Fraud Detection", "badge": "FRD" },
+        { "name": "Audit Logging", "badge": "LOG" }
+      ]
+    },
+    {
+      "category": "Languages",
+      "items": [
+        { "name": "Python", "badge": "Py" },
+        { "name": "TypeScript", "badge": "TS" },
+        { "name": "JavaScript", "badge": "JS" },
+        { "name": "C++", "badge": "C++" },
+        { "name": "SQL", "badge": "SQL" },
+        { "name": "R", "badge": "R" }
+      ]
+    },
+    {
+      "category": "Backend & Infra",
+      "items": [
+        { "name": "Django REST", "badge": "dj" },
+        { "name": "FastAPI", "badge": "FA" },
+        { "name": "Hono.js", "badge": "Hn" },
+        { "name": "Node.js", "badge": "Nd" },
+        { "name": "WebSockets", "badge": "WS" },
+        { "name": "Cloudflare Workers", "badge": "CF" },
+        { "name": "Docker", "badge": "Dk" }
+      ]
+    },
+    {
+      "category": "AI / LLM Systems",
+      "items": [
+        { "name": "LangChain", "badge": "LC" },
+        { "name": "CrewAI", "badge": "CA" },
+        { "name": "RAG", "badge": "RAG" },
+        { "name": "FinBERT", "badge": "FB" },
+        { "name": "PyTorch", "badge": "PT" },
+        { "name": "OpenCV", "badge": "CV" }
+      ]
+    },
+    {
+      "category": "Databases & Cloud",
+      "items": [
+        { "name": "PostgreSQL", "badge": "PG" },
+        { "name": "AWS EC2 / S3", "badge": "AWS" },
+        { "name": "MySQL", "badge": "My" },
+        { "name": "Oracle SQL", "badge": "Or" },
+        { "name": "ChromaDB", "badge": "Ch" },
+        { "name": "Git", "badge": "Git" }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "FinBERT: Financial Sentiment Analysis with Pre-trained Language Models",
+      "authors": "Dogu Araci",
+      "year": "2019",
+      "tag": "FinTech NLP",
+      "url": "https://arxiv.org/abs/1908.10063",
+      "note": "Inspired the sentiment layer in StockPulse for scoring live financial news."
+    },
+    {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "authors": "Lewis et al.",
+      "year": "2020",
+      "tag": "RAG",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "note": "Foundational architecture behind Legal Aide's multi-stage retrieval pipeline."
+    },
+    {
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani et al.",
+      "year": "2017",
+      "tag": "Transformers",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "note": "Core transformer mechanics used in both LLM agents and DiT circuit analysis."
+    },
+    {
+      "title": "Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms",
+      "authors": "Hanna, Pezzelle, Belinkov (EAP-IG)",
+      "year": "2024",
+      "tag": "Mech Interp",
+      "url": "https://arxiv.org/abs/2403.17806",
+      "note": "Edge Attribution Patching with Integrated Gradients—used in my FLUX.1-dev concept erasure pipeline."
+    }
+  ],
+  "bookshelf": [
+    {
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "tag": "Systems",
+      "note": "The bible for distributed consensus, audit logs, and reliable payment backends."
+    },
+    {
+      "title": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "tag": "FinTech",
+      "note": "Sharp mental models on risk, compounding, and how people actually interact with financial systems."
+    },
+    {
+      "title": "System Design Interview (Vol. 1 & 2)",
+      "author": "Alex Xu",
+      "tag": "Architecture",
+      "note": "Great breakdown of payment systems, idempotency keys, rate limiters, and distributed ledgers."
+    },
+    {
+      "title": "The Pragmatic Programmer",
+      "author": "David Thomas & Andrew Hunt",
+      "tag": "Craft",
+      "note": "Timeless habits for shipping clean, maintainable software."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Overall Winner — Open Innovation",
+      "event": "NVIDIA SatHack",
+      "detail": "Surpassed 1,500+ participants"
+    },
+    {
+      "title": "Finalist (Top 1%)",
+      "event": "Microsoft BhashaBandhu Hackathon",
+      "detail": "Chosen from 1,000+ teams for multilingual AI"
+    },
+    {
+      "title": "Top 30 Nationwide",
+      "event": "SEBI Global FinTech Fest",
+      "detail": "Pitched to SEBI, BSE & NSDL executives (1,000+ teams)"
+    },
+    {
+      "title": "Runner-up — ML Trading Track",
+      "event": "brAInwave Hackathon",
+      "detail": "Competed against 2,200+ teams"
+    },
+    {
+      "title": "Innovation Award",
+      "event": "Hack Innovate, MNIT Bhopal",
+      "detail": "Among 250+ teams"
+    }
+  ],
+  "education": {
+    "school": "Thapar Institute of Engineering and Technology",
+    "degree": "B.E. in Computer Engineering",
+    "period": "Aug 2023 – Expected Jun 2027",
+    "location": "Patiala, Punjab, India",
+    "highlights": "CGPA: 8.73 · LeetCode Knight (1,900+ rating, 750+ problems solved)"
+  }
+}
