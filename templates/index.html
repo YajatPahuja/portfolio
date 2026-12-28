@@ -322,9 +322,9 @@
         <div class="shelf-wrap">
           <div class="spines-row" id="bookSpines">
             {% for book in data.bookshelf %}
-            <button class="book-spine {% if loop.first %}active{% endif %}" data-book-idx="{{ loop.index0 }}"
+            <button class="book-spine{% if loop.last %} leaning{% endif %}" data-book-idx="{{ loop.index0 }}"
               style="--spine-bg: {{ book.color }}; --spine-band: {{ book.band }}; --spine-text: {{ book.text_color }}; height: {{ book.height }}px;"
-              title="Open {{ book.title }}">
+              title="Open {{ book.title }}" aria-label="Open {{ book.title }}">
               <span class="spine-title">{{ book.spine_title }}</span>
               <span class="spine-author">{{ book.spine_author }}</span>
               <span class="spine-base"></span>
@@ -334,26 +334,34 @@
           <div class="wooden-shelf"></div>
         </div>
 
-        <div class="open-book-wrap" id="openBookWrap">
-          <div class="open-book" id="openBook" title="Click to turn the page">
-            <div class="book-page page-left">
-              <div class="page-center">
-                <h3 class="open-book-title" id="bookTitle"></h3>
-                <div class="book-rule"></div>
-                <p class="open-book-author" id="bookAuthor"></p>
-              </div>
-              <span class="page-hint">Click the book to turn the page</span>
-            </div>
-            <div class="book-spine-crease"></div>
-            <div class="book-page page-right" id="bookRightPage">
-              <div class="page-header-caps" id="bookHeaderCaps"></div>
-              <blockquote class="book-quote" id="bookQuote"></blockquote>
-              <div class="page-num" id="bookPageNum">1</div>
-              <div class="turning-leaf" id="turningLeaf"></div>
+        <div class="book-slot" id="bookSlot">
+          <p class="slot-hint" id="slotHint">Pick a book off the shelf</p>
+        </div>
+
+        <div class="book3d" id="book3d" hidden>
+          <div class="face back"></div>
+          <div class="face spine"><span class="spine-title" id="flySpineTitle"></span><span class="spine-author" id="flySpineAuthor"></span><span class="spine-base"></span></div>
+          <div class="face edge edge-right"></div>
+          <div class="face edge edge-top"></div>
+          <div class="face edge edge-bottom"></div>
+          <div class="face page page-right">
+            <div class="page-header-caps" id="bookHeaderCaps"></div>
+            <blockquote class="book-quote" id="bookQuote" aria-live="polite"></blockquote>
+            <div class="page-num" id="bookPageNum"></div>
+          </div>
+          <div class="leaf" id="turningLeaf"><div class="face page leaf-front"></div><div class="face page leaf-back"></div></div>
+          <div class="leaf fan"><div class="face page"></div></div>
+          <div class="leaf fan"><div class="face page"></div></div>
+          <div class="cover" id="bookCover">
+            <div class="face cover-front"><h3 id="coverTitle"></h3><p id="coverAuthor"></p></div>
+            <div class="face page page-left">
+              <h3 class="open-book-title" id="bookTitle"></h3>
+              <div class="book-rule"></div>
+              <p class="open-book-author" id="bookAuthor"></p>
             </div>
           </div>
-          <button class="put-back-btn" id="putBookBackBtn">put it back</button>
         </div>
+        <button class="put-back-btn" id="putBookBackBtn" hidden>Put it back</button>
       </div>
     </section>
 

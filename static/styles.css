@@ -885,10 +885,12 @@ strong {
 
   /* Interactive 3D Bookshelf */
   .bookshelf-stage {
+    position: relative;
     display: grid;
     grid-template-columns: 240px 1fr;
-    gap: 28px;
+    gap: 8px 28px;
     align-items: end;
+    perspective: 1400px;
   }
 
   @media (max-width: 700px) {
@@ -928,8 +930,8 @@ strong {
   }
 
   .book-spine:hover,
-  .book-spine.active {
-    transform: translateY(-10px);
+  .book-spine:focus-visible {
+    transform: rotate(var(--lean, 0deg)) translateY(-10px);
     filter: brightness(1.08);
   }
 
@@ -970,53 +972,197 @@ strong {
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
   }
 
-  .open-book-wrap {
+  .book-spine.leaning {
+    --lean: -9deg;
+    margin-left: 30px;
+    transform-origin: bottom left;
+    transform: rotate(var(--lean));
+  }
+
+  .book-spine.out {
+    visibility: hidden;
+    transition: none;
+    transform: rotate(var(--lean, 0deg)) translateY(-10px);
+  }
+
+  .book-slot {
+    min-width: 0;
+    height: 290px;
+    display: grid;
+    place-items: center;
+  }
+
+  .slot-hint {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* The book that flies out: a real box with a hinged cover */
+  .book3d {
+    position: absolute;
+    z-index: 20;
+    width: var(--w);
+    height: var(--h);
+    transform-style: preserve-3d;
+    cursor: pointer;
+    user-select: none;
+    color: #292524;
+  }
+
+  .book3d[hidden],
+  .put-back-btn[hidden],
+  .slot-hint[hidden] {
+    display: none;
+  }
+
+  .face {
+    position: absolute;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .face.back,
+  .cover-front,
+  .book3d .page {
+    inset: 0;
+  }
+
+  .face.back {
+    background: var(--spine-bg);
+    transform: translateZ(calc(var(--t) / -2)) rotateY(180deg);
+  }
+
+  .face.spine {
+    top: 0;
+    left: calc(var(--t) / -2);
+    width: var(--t);
+    height: var(--h);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    justify-content: space-between;
+    padding: calc(12px * var(--k)) 0 calc(22px * var(--k));
+    color: var(--spine-text);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 25%, transparent 75%, rgba(0, 0, 0, 0.38)), var(--spine-bg);
+    transform: rotateY(-90deg);
   }
 
-  .open-book-wrap.is-closed {
-    opacity: 0.35;
-    transform: scale(0.97);
+  .face.spine .spine-title {
+    font-size: calc(8.5px * var(--k));
+    max-height: calc(126px * var(--k));
   }
 
-  .open-book {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 12px 1fr;
-    width: 100%;
-    min-height: 252px;
-    background: #f6f1e7;
-    color: #1c1917;
-    border-radius: 4px;
-    box-shadow:
-      3px 0 0 #e6dfd1,
-      5px 2px 0 #d6cebe,
-      0 20px 42px rgba(0, 0, 0, 0.58);
-    cursor: pointer;
-    overflow: visible;
-    perspective: 1400px;
-    user-select: none;
+  .face.spine .spine-author {
+    font-size: calc(7.5px * var(--k));
   }
 
-  .book-page {
-    padding: 22px 20px;
+  .face.spine .spine-base {
+    height: calc(14px * var(--k));
+  }
+
+  .edge {
+    background: repeating-linear-gradient(90deg, #f6f1e7 0 2px, #d6cebe 2px 3px);
+  }
+
+  .edge-right {
+    top: 0;
+    left: calc(var(--w) - var(--t) / 2);
+    width: var(--t);
+    height: var(--h);
+    transform: rotateY(90deg);
+  }
+
+  .edge-top,
+  .edge-bottom {
+    left: 0;
+    width: var(--w);
+    height: var(--t);
+    background: #e6dfd1;
+  }
+
+  .edge-top {
+    top: calc(var(--t) / -2);
+    transform: rotateX(90deg);
+  }
+
+  .edge-bottom {
+    top: calc(var(--h) - var(--t) / 2);
+    transform: rotateX(-90deg);
+  }
+
+  .book3d .page {
+    padding: 20px 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: hidden;
     font-family: "Newsreader", Georgia, serif;
+    background: linear-gradient(90deg, #e7e0d0 0%, #f9f6ef 14%, #f5efe3 100%);
   }
 
-  .page-left {
-    background: linear-gradient(90deg, #efe9dc 0%, #f8f4eb 85%, #e5dec9 100%);
+  .book3d .page-right {
+    transform: translateZ(calc(var(--t) / 2 - 3px));
+    box-shadow: 0 0 45px rgba(255, 214, 150, 0.22);
+  }
+
+  .cover,
+  .leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+  }
+
+  .cover {
+    --hinge: calc(var(--t) / 2 + 1px);
+    transform: translateZ(var(--hinge));
+  }
+
+  .leaf {
+    --hinge: calc(var(--t) / 2);
+    visibility: hidden;
+    transform: translateZ(var(--hinge));
+  }
+
+  .fan .page {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+
+  .book3d .leaf-back,
+  .book3d .page-left {
+    transform: rotateY(180deg);
+  }
+
+  .book3d .page-left {
+    justify-content: center;
     text-align: center;
+    background: linear-gradient(90deg, #f8f4eb 85%, #e5dec9 100%);
+    box-shadow: 0 0 45px rgba(255, 214, 150, 0.22);
   }
 
-  .page-center {
-    margin: auto 0;
+  .cover-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    padding: 34px 18px 24px;
+    border-radius: 2px 5px 5px 2px;
+    color: var(--spine-text);
+    font-family: "Newsreader", Georgia, serif;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.14) 5%, transparent 9%), var(--spine-bg);
+    border-bottom: 14px solid var(--spine-band);
+  }
+
+  .cover-front h3 {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .cover-front p {
+    font-size: 13px;
+    font-style: italic;
   }
 
   .open-book-title {
@@ -1037,54 +1183,6 @@ strong {
     font-style: italic;
     font-size: 13.5px;
     color: #57534e;
-  }
-
-  .page-hint {
-    font-family: "Inter", sans-serif;
-    font-size: 11px;
-    color: #a8a29e;
-  }
-
-  .book-spine-crease {
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.04) 50%, rgba(0, 0, 0, 0.14));
-  }
-
-  .page-right {
-    position: relative;
-    background: linear-gradient(90deg, #e7e0d0 0%, #f9f6ef 14%, #f5efe3 100%);
-    transform-style: preserve-3d;
-  }
-
-  .turning-leaf {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #ebe4d6 0%, #faf7f0 25%, #f2ece0 100%);
-    transform-origin: left center;
-    pointer-events: none;
-    opacity: 0;
-    backface-visibility: hidden;
-    box-shadow: -4px 0 14px rgba(0, 0, 0, 0.12);
-  }
-
-  .turning-leaf.is-turning {
-    animation: leafFlip 0.45s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
-  }
-
-  @keyframes leafFlip {
-    0% {
-      opacity: 0.95;
-      transform: rotateY(0deg);
-    }
-
-    50% {
-      opacity: 0.95;
-      transform: rotateY(-95deg);
-    }
-
-    100% {
-      opacity: 0;
-      transform: rotateY(-175deg);
-    }
   }
 
   .page-header-caps {
@@ -1120,6 +1218,11 @@ strong {
   .put-back-btn:hover {
     color: var(--text);
     text-decoration: underline;
+  }
+
+  .put-back-btn {
+    grid-column: -2 / -1;
+    justify-self: center;
   }
 
   /* Achievements & Education */

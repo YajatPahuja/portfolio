@@ -116,65 +116,172 @@
       const rawData = JSON.parse(document.getElementById("portfolio-data").textContent);
 
       // Interactive 3D Bookshelf
-      const books = rawData.bookshelf || [];
-      let activeBookIdx = 0;
-      let activePageIdx = 0;
-      const spines = document.querySelectorAll(".book-spine");
-      const openBookWrap = document.getElementById("openBookWrap");
-      const openBook = document.getElementById("openBook");
-      const rightPage = document.getElementById("bookRightPage");
-      const putBackBtn = document.getElementById("putBookBackBtn");
+      (function initBookshelf() {
+        const books = rawData.bookshelf || [];
+        const stage = document.querySelector(".bookshelf-stage");
+        if (!books.length || !stage) return;
 
-      const turningLeaf = document.getElementById("turningLeaf");
+        const $ = (id) => document.getElementById(id);
+        const spines = stage.querySelectorAll(".spines-row .book-spine");
+        const slot = $("bookSlot");
+        const book = $("book3d");
+        const cover = $("bookCover");
+        const leaf = $("turningLeaf");
+        const fans = book.querySelectorAll(".fan");
+        const rightPage = book.querySelector(".page-right");
+        const putBack = $("putBookBackBtn");
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      function renderBook(animateFlip = false) {
-        if (!books.length) return;
-        const b = books[activeBookIdx];
-        const quotes = b.quotes || [];
-        const quote = quotes[activePageIdx % quotes.length] || "";
+        let current = null; // index of the book that is off the shelf
+        let page = 0;
+        let busy = false;
+        let size = null;
 
-        document.getElementById("bookTitle").textContent = b.title;
-        document.getElementById("bookAuthor").textContent = b.author;
-        document.getElementById("bookHeaderCaps").textContent = b.title;
-        document.getElementById("bookPageNum").textContent = (activePageIdx % quotes.length) + 1;
+        const ms = (n) => (calm.matches ? 1 : n);
 
-        if (animateFlip && turningLeaf) {
-          turningLeaf.classList.remove("is-turning");
-          void turningLeaf.offsetWidth;
-          turningLeaf.classList.add("is-turning");
-          setTimeout(() => {
-            document.getElementById("bookQuote").textContent = quote;
-          }, 180);
-        } else {
-          document.getElementById("bookQuote").textContent = quote;
+        // Animate, then keep the final frame as an inline style.
+        async function play(el, frames, options) {
+          const anim = el.animate(frames, { fill: "both", ...options, duration: ms(options.duration), delay: ms(options.delay || 0) });
+          await anim.finished;
+          Object.assign(el.style, { transform: frames[frames.length - 1].transform });
+          anim.cancel();
         }
 
-        spines.forEach((s, idx) => s.classList.toggle("active", idx === activeBookIdx));
-        if (openBookWrap) openBookWrap.classList.remove("is-closed");
-      }
+        // Where the book is, relative to its resting spot in the slot.
+        const pose = (x, y, z, lean, turn, scale) =>
+          `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${lean}deg) scale3d(${scale}, ${scale}, ${scale}) rotateY(${turn}deg)`;
 
-      spines.forEach((spine) => {
-        spine.addEventListener("click", () => {
-          activeBookIdx = Number(spine.getAttribute("data-book-idx"));
-          activePageIdx = 0;
-          renderBook(true);
-        });
-      });
+        function layout(spine) {
+          const area = slot.getBoundingClientRect();
+          const base = stage.getBoundingClientRect();
+          const w = Math.floor(Math.min(area.width / 2 - 6, 260));
+          const h = Math.min(area.height - 16, Math.round(w * 1.5));
+          const scale = spine.offsetHeight / h;
+          const t = spine.offsetWidth / scale;
+          const left = area.left - base.left + (area.width - w) / 2;
+          const top = area.top - base.top + (area.height - h) / 2;
+          book.style.cssText += `;left:${left}px;top:${top}px;--w:${w}px;--h:${h}px;--t:${t}px;--k:${1 / scale}`;
 
-      if (openBook) {
-        openBook.addEventListener("click", () => {
-          activePageIdx += 1;
-          renderBook(true);
-        });
-      }
+          const r = spine.getBoundingClientRect();
+          const x = r.left + r.width / 2 - base.left - (left + w / 2);
+          const y = r.top + r.height / 2 - base.top - (top + h / 2);
+          const lean = spine.classList.contains("leaning") ? -9 : 0;
+          size = { w, t, x, y, lean, scale };
+        }
 
-      if (putBackBtn) {
-        putBackBtn.addEventListener("click", () => {
-          spines.forEach((s) => s.classList.remove("active"));
-          if (openBookWrap) openBookWrap.classList.add("is-closed");
+        const onShelf = () => pose(size.x, size.y, (-size.w / 2) * size.scale, size.lean, 90, size.scale);
+        const midAir = () => pose(size.x * 0.45, size.y - 70, 60, size.lean / 3, 55, (size.scale + 1) / 2);
+        const facing = () => pose(0, 0, -size.t / 2, 0, 0, 1);
+        const opened = () => pose(size.w / 2, 0, -size.t / 2, 0, 0, 1);
+
+        function fill(i) {
+          const b = books[i];
+          book.style.setProperty("--spine-bg", b.color);
+          book.style.setProperty("--spine-band", b.band);
+          book.style.setProperty("--spine-text", b.text_color);
+          $("flySpineTitle").textContent = b.spine_title;
+          $("flySpineAuthor").textContent = b.spine_author;
+          $("coverTitle").textContent = $("bookTitle").textContent = $("bookHeaderCaps").textContent = b.title;
+          $("coverAuthor").textContent = $("bookAuthor").textContent = b.author;
+          page = 0;
+          showQuote();
+        }
+
+        function showQuote() {
+          const quotes = books[current ?? 0].quotes || [];
+          const n = quotes.length ? page % quotes.length : 0;
+          $("bookQuote").textContent = quotes[n] || "";
+          $("bookPageNum").textContent = n + 1;
+        }
+
+        const swing = (from, to) => [{ transform: `translateZ(var(--hinge)) rotateY(${from}deg)` }, { transform: `translateZ(var(--hinge)) rotateY(${to}deg)` }];
+
+        async function takeOut(i) {
+          const spine = spines[i];
+          spine.classList.add("out"); // lifted and invisible: the 3D copy takes over
+          current = i;
+          fill(i);
+          $("slotHint").hidden = true;
+          book.hidden = false;
+          book.tabIndex = -1;
+          layout(spine);
+          fans.forEach((f) => (f.style.visibility = "hidden"));
+          cover.style.transform = "";
+          rightPage.style.visibility = "hidden"; // stops it bleeding through the cover in flight
+
+          // 1. fly off the shelf, turning from spine to front cover
+          await play(book, [{ transform: onShelf() }, { transform: midAir(), offset: 0.45 }, { transform: facing() }],
+            { duration: 1100, easing: "cubic-bezier(0.45, 0, 0.2, 1)" });
+
+          // 2. open the cover, let a couple of pages fan, slide to center the spread
+          rightPage.style.visibility = "";
+          fans.forEach((f) => (f.style.visibility = "visible"));
+          const ease = "cubic-bezier(0.4, 0, 0.2, 1)";
+          await Promise.all([
+            play(book, [{ transform: facing() }, { transform: opened() }], { duration: 850, easing: ease }),
+            play(cover, swing(0, -180), { duration: 850, easing: ease }),
+            ...[...fans].map((f, n) => play(f, swing(0, -180), { duration: 600, delay: 160 + n * 130, easing: ease })),
+          ]);
+          fans.forEach((f) => (f.style.visibility = "hidden"));
+          book.tabIndex = 0;
+          putBack.hidden = false;
+        }
+
+        async function returnBook() {
+          if (current === null) return;
+          const spine = spines[current];
+          putBack.hidden = true;
+          layout(spine);
+          const ease = "cubic-bezier(0.45, 0, 0.2, 1)";
+          await Promise.all([
+            play(book, [{ transform: opened() }, { transform: facing() }], { duration: 550, easing: ease }),
+            play(cover, swing(-180, 0), { duration: 550, easing: ease }),
+          ]);
+          rightPage.style.visibility = "hidden";
+          await play(book, [{ transform: facing() }, { transform: midAir(), offset: 0.55 }, { transform: onShelf() }],
+            { duration: 800, easing: ease });
+          book.hidden = true;
+          spine.classList.remove("out");
+          $("slotHint").hidden = false;
+          current = null;
+        }
+
+        async function turnPage() {
+          if (current === null) return;
+          leaf.querySelector(".leaf-front").innerHTML = book.querySelector(".page-right").innerHTML.replace(/ id="[^"]*"| aria-live="[^"]*"/g, "");
+          leaf.style.visibility = "visible";
+          page += 1;
+          showQuote(); // the next quote is revealed under the lifting leaf
+          await play(leaf, swing(0, -180), { duration: 700, easing: "cubic-bezier(0.45, 0.05, 0.35, 1)" });
+          leaf.style.visibility = "";
+          leaf.style.transform = "";
+        }
+
+        // One animation at a time, so fast clicks can't tangle the book.
+        async function run(task) {
+          if (busy) return;
+          busy = true;
+          try { await task(); } finally { busy = false; }
+        }
+
+        spines.forEach((spine, i) => spine.addEventListener("click", () => run(async () => {
+          if (current === i) return returnBook();
+          await returnBook();
+          await takeOut(i);
+        })));
+        book.addEventListener("click", () => run(turnPage));
+        book.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(turnPage); }
         });
-      }
-      renderBook(false);
+        putBack.addEventListener("click", () => run(returnBook));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") run(returnBook); });
+
+        window.addEventListener("resize", () => {
+          if (current === null || busy) return;
+          layout(spines[current]);
+          book.style.transform = opened();
+        });
+      })();
 
       // Case Study Modal
       const csModal = document.getElementById("caseStudyModal");
