@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Yajat Pahuja — FinTech & AI Software Engineer",
-    "description": "Computer Engineering @ Thapar '27 · Incoming SWE Intern @ Razorpay (Jan 2027). Building payment systems, KYC infrastructure, and multi-agent AI."
+    "title": "Yajat Pahuja — Software Engineer",
+    "description": "Computer Engineering @ Thapar '27 · Incoming SWE Intern @ Razorpay (Jan 2027). Payment systems, backend APIs, and applied AI."
   },
   "hero": {
     "name": "Yajat Pahuja",
-    "role": "Software Engineer · FinTech & AI",
+    "role": "Software Engineer",
     "bio_paragraphs": [
-      "Incoming Software Engineering Intern at <strong>Razorpay</strong> (Jan 2027). I've built cross-border payment backends at <strong>Celeriz</strong> and real-time evaluation systems at <strong>UNIC Software Technology</strong>, and I created <strong>Arthrakshak</strong> and <strong>StockPulse</strong>.",
-      "Focused on FinTech infrastructure, payments, and applied AI. Based in India, studying Computer Engineering at <strong>Thapar Institute</strong> (CGPA 8.73 · LeetCode Knight 1,900+)."
+      "I'm joining <strong>Razorpay</strong> as a Software Engineering Intern in January 2027. Previously, I built cross-border payment APIs at <strong>Celeriz</strong> and exam proctoring and grading systems at <strong>UNIC Software Technology</strong>.",
+      "Outside internships, I built <strong>Arthrakshak</strong> (Top 30 at SEBI Global FinTech Fest) and <strong>StockPulse</strong>. Studying Computer Engineering at <strong>Thapar Institute</strong> (CGPA 8.73)."
     ],
     "email": "yajatpahuja@gmail.com",
     "github": "https://github.com/YajatPahuja",
@@ -17,9 +17,9 @@
   },
   "recruiter_strip": [
     { "label": "Next Role", "value": "Razorpay · Jan '27" },
-    { "label": "FinTech Scale", "value": "1,000+ ACH Users" },
+    { "label": "Celeriz", "value": "1,000+ Users" },
     { "label": "SEBI FinTech", "value": "Top 30 / 1,000+" },
-    { "label": "DSA Rating", "value": "1,900+ Knight" }
+    { "label": "LeetCode", "value": "1,900+ Knight" }
   ],
   "experience": [
     {
@@ -30,9 +30,9 @@
       "logo": "razorpay",
       "location": "Bengaluru, India",
       "highlight": true,
-      "summary": "Joining Razorpay's engineering team in January 2027 to build scalable FinTech and payment infrastructure.",
+      "summary": "Joining Razorpay in January 2027 to work on payment backend systems.",
       "bullets": [
-        "Working in the FinTech payments ecosystem on high-reliability backend services and developer-facing financial flows."
+        "Working on backend services and payment flows."
       ]
     },
     {
@@ -43,10 +43,10 @@
       "logo": "celeriz",
       "location": "San Francisco, CA (Remote)",
       "highlight": false,
-      "summary": "Built payment rails and conversational automation for a stablecoin-based cross-border payments platform.",
+      "summary": "Worked on the backend for a stablecoin cross-border payments product.",
       "bullets": [
-        "Secured JWT-authenticated endpoints serving <strong>1,000+ users</strong> by integrating Sila Money's <strong>ACH on-ramp API</strong> into a stablecoin cross-border payments platform.",
-        "Powered <strong>500+ daily queries</strong> across <strong>10+ prompt workflows</strong> via a context-aware, multi-turn LangChain conversational agent."
+        "Integrated Sila Money's <strong>ACH on-ramp API</strong> behind JWT-authenticated endpoints, handling fiat-to-stablecoin transfers for <strong>1,000+ users</strong>.",
+        "Built a multi-turn LangChain support agent across <strong>10+ workflows</strong>, handling <strong>500+ queries a day</strong>."
       ]
     },
     {
@@ -57,10 +57,10 @@
       "logo": "unic",
       "location": "New Delhi, India",
       "highlight": false,
-      "summary": "Engineered real-time computer vision proctoring and automated grading pipelines for state-level government recruitment exams.",
+      "summary": "Built proctoring and automated grading pipelines for state government recruitment exams.",
       "bullets": [
-        "Detected <strong>5+ behavioral anomalies</strong> (gaze deviation, face absence, unauthorized persons) in real time at <strong>&lt;200ms latency</strong> using OpenCV.",
-        "Cut MCQ result turnaround from <strong>hours to near-instant</strong> by building automated RESTful evaluation APIs on PostgreSQL."
+        "Built an OpenCV proctoring service that flags <strong>5+ anomalies</strong> (gaze shift, missing face, extra person) in <strong>under 200ms</strong>.",
+        "Replaced manual MCQ grading with REST APIs backed by PostgreSQL, cutting result turnaround from <strong>hours to seconds</strong>."
       ]
     }
   ],
@@ -69,9 +69,9 @@
       "id": "arthrakshak",
       "name": "Arthrakshak",
       "version": "v1.2.0",
-      "subtitle": "Serverless KYC & fraud-aware trading platform at the edge",
-      "metric_line": "Ranked Top 30 of 1,000+ teams at SEBI Global FinTech Fest · <100ms edge API latency",
-      "preview": "/static/previews/arthrakshak.svg",
+      "subtitle": "Trading and compliance platform built on Cloudflare Workers",
+      "metric_line": "Top 30 out of 1,000+ teams at SEBI Global FinTech Fest · <100ms API response time",
+      "preview": "/static/previews/arthrakshak.jpg",
       "commits": 84,
       "sparkline": [2, 4, 3, 6, 8, 5, 9, 10, 7, 12, 8, 6],
       "command": "git clone https://github.com/YajatPahuja/sebi-hackathon.git",
@@ -79,18 +79,18 @@
       "code_url": "https://github.com/YajatPahuja/sebi-hackathon",
       "demo_url": "https://github.com/YajatPahuja/sebi-hackathon",
       "case_study": {
-        "problem": "Retail trading platforms often suffer from high API latency and weak pre-trade fraud/KYC verification.",
-        "architecture": "Deployed Hono.js microservices on Cloudflare Workers with stateless JWT auth, PAN-based KYC onboarding, real-time portfolio tracking, and immutable audit-trail logging.",
-        "impact": "Achieved <100ms API response times globally at the edge and placed Top 30 nationwide among 1,000+ teams, pitching directly to SEBI, BSE, and NSDL executives."
+        "problem": "Retail trading apps often push KYC checks and fraud logging to slow batch jobs, leaving gaps during live orders.",
+        "architecture": "Built the API with Hono.js on Cloudflare Workers so PAN-based KYC, JWT auth, portfolio tracking, and audit logs run close to the user.",
+        "impact": "Every endpoint stayed under 100ms at the edge. Ranked Top 30 out of 1,000+ teams and pitched directly to SEBI, BSE, and NSDL executives."
       }
     },
     {
       "id": "stockpulse",
       "name": "StockPulse",
       "version": "v1.0.4",
-      "subtitle": "Multi-agent market analysis & real-time signal engine",
-      "metric_line": "500+ tickers analyzed in parallel · sub-second WebSocket signal delivery across 3+ news feeds",
-      "preview": "/static/previews/stockpulse.svg",
+      "subtitle": "Live market sentiment and backtesting engine",
+      "metric_line": "Tracks 500+ tickers in parallel · sub-second signals via Django REST and WebSockets",
+      "preview": "/static/previews/stockpulse.jpg",
       "commits": 112,
       "sparkline": [3, 5, 4, 7, 6, 9, 11, 8, 12, 10, 9, 11],
       "command": "git clone https://github.com/YajatPahuja/StockPulse.git",
@@ -98,17 +98,17 @@
       "code_url": "https://github.com/YajatPahuja/StockPulse",
       "demo_url": null,
       "case_study": {
-        "problem": "Quantitative signals miss breaking financial news sentiment, while naive LLM wrappers are too slow for live market feeds.",
-        "architecture": "Built a dual-layer pipeline combining FinBERT financial sentiment scoring with quantitative backtesting orchestrated by parallel CrewAI agents and streamed via Django REST + WebSockets.",
-        "impact": "Monitors 500+ tickers concurrently and ingests 3+ live financial data sources with sub-second signal generation latency."
+        "problem": "Price-only backtests miss breaking news, while general-purpose LLMs are too slow and noisy on financial headlines.",
+        "architecture": "Combined FinBERT sentiment scoring with quantitative backtesting using parallel CrewAI agents, pushing live updates over Django REST and WebSockets.",
+        "impact": "Processes 500+ tickers and 3+ live financial news feeds with sub-second signal delivery."
       }
     },
     {
       "id": "legalaide",
       "name": "Legal Aide",
       "version": "v1.1.0",
-      "subtitle": "4-stage hybrid RAG pipeline with rhetorical chunking",
-      "metric_line": "Doubled MAP from 14.4% to 28.8% and reached 44.6% NDCG@10 on AILA 2019",
+      "subtitle": "4-stage hybrid search pipeline for legal documents",
+      "metric_line": "Doubled MAP from 14.4% to 28.8% and hit 44.6% NDCG@10 on AILA 2019",
       "preview": "/static/previews/legalaide.svg",
       "commits": 64,
       "sparkline": [1, 3, 5, 4, 7, 8, 6, 9, 10, 7, 5, 4],
@@ -117,17 +117,17 @@
       "code_url": "https://github.com/YajatPahuja/LegalAide",
       "demo_url": null,
       "case_study": {
-        "problem": "Standard fixed-size chunking breaks legal reasoning across statutes and precedents, hurting multi-hop retrieval accuracy.",
-        "architecture": "Engineered a 13-role rhetorical chunking taxonomy with NER-scrubbed BM25 tokenization and a 4-stage pipeline (BM25 → dense → hybrid RRF → cross-encoder reranking) over 2,000+ documents.",
-        "impact": "Doubled retrieval MAP (14.4% → 28.8%), lifted statute retrieval MAP by 3.4%, and achieved 44.6% NDCG@10 on AILA 2019."
+        "problem": "Fixed-size chunking splits legal arguments mid-reasoning, which breaks multi-hop statute and precedent retrieval.",
+        "architecture": "Created a 13-role rhetorical chunking taxonomy with NER-scrubbed BM25 tokenization and a 4-stage pipeline (BM25 → dense → RRF → cross-encoder reranking) over 2,000+ documents.",
+        "impact": "Doubled MAP from 14.4% to 28.8%, raised statute retrieval MAP by 3.4%, and reached 44.6% NDCG@10 on AILA 2019."
       }
     },
     {
       "id": "dit-erasure",
       "name": "Concept Erasure in DiT",
       "version": "research",
-      "subtitle": "Surgical concept removal in FLUX.1-dev without fine-tuning",
-      "metric_line": "Benchmarked against 7 baselines on I2P (4,703 prompts), Ring-A-Bell, MMA-Diffusion & COCO-5K",
+      "subtitle": "Removing concepts from FLUX.1-dev without retraining",
+      "metric_line": "Tested against 7 baselines on I2P (4,703 prompts), Ring-A-Bell, MMA-Diffusion & COCO-5K",
       "preview": "/static/previews/dit.svg",
       "commits": 48,
       "sparkline": [2, 2, 4, 6, 5, 8, 7, 6, 5, 4, 3, 5],
@@ -136,9 +136,9 @@
       "code_url": "https://github.com/YajatPahuja/erasing-concepts-in-Dit",
       "demo_url": null,
       "case_study": {
-        "problem": "Full fine-tuning of Diffusion Transformers for safety degrades general image quality and is compute-expensive.",
-        "architecture": "Designed a 4-phase circuit discovery pipeline using EAP-IG edge scoring across 25 prompts × all timesteps to isolate and ablate concept-specific attention subgraphs.",
-        "impact": "Outperformed or matched 7 safety baselines (ShieldGemma, Llama Guard 3, SAEUron) across 4 standard safety benchmarks with zero retraining."
+        "problem": "Fine-tuning Diffusion Transformers to remove unwanted concepts is slow and hurts general image quality.",
+        "architecture": "Used EAP-IG edge scoring across 25 prompts and all timesteps to find and ablate only the attention subgraphs responsible for the target concept.",
+        "impact": "Benchmarked against 7 baselines (ShieldGemma, Llama Guard 3, SAEUron) across 4 standard datasets without full fine-tuning."
       }
     }
   ],
@@ -147,33 +147,33 @@
       "context": "Celeriz, 2025",
       "metric_before": "manual",
       "metric_after": "1,000+ users",
-      "title": "ACH on-ramp & stablecoin cross-border payment rails",
+      "title": "ACH on-ramp for cross-border stablecoin transfers",
       "url": "https://github.com/YajatPahuja",
-      "summary": "Integrated Sila Money's ACH on-ramp API with strict JWT-authenticated endpoints, enabling reliable fiat-to-stablecoin cross-border settlement for over 1,000 users alongside a 500+ query/day LangChain support agent."
+      "summary": "Connected Sila Money's ACH on-ramp API to our backend with JWT-authenticated endpoints. Handled fiat-to-stablecoin transfers for 1,000+ users alongside a LangChain agent answering 500+ queries daily."
     },
     {
       "context": "SEBI Global FinTech Fest, 2025",
       "metric_before": "1,000+ teams",
       "metric_after": "Top 30 · <100ms",
-      "title": "Arthrakshak: Serverless KYC & fraud-aware trading at the edge",
+      "title": "Serverless KYC and fraud checks at the edge",
       "url": "https://github.com/YajatPahuja/sebi-hackathon",
-      "summary": "Built a serverless trading platform on Hono.js and Cloudflare Workers with PAN-based KYC, JWT auth, real-time portfolio tracking, fraud detection, and audit-trail logging—pitched directly to SEBI, BSE, and NSDL executives."
+      "summary": "Built Arthrakshak on Hono.js and Cloudflare Workers with PAN-based KYC, fraud detection, and audit-trail logging. Kept every endpoint under 100ms and placed Top 30 out of 1,000+ teams."
     },
     {
-      "context": "FinTech & Multi-Agent AI",
+      "context": "StockPulse",
       "metric_before": "single-feed",
       "metric_after": "500+ tickers · <1s",
-      "title": "StockPulse: Dual-layer FinBERT + CrewAI trading signal engine",
+      "title": "Parallel FinBERT sentiment and backtesting across 500+ tickers",
       "url": "https://github.com/YajatPahuja/StockPulse",
-      "summary": "Architected a CrewAI multi-agent system operating in parallel across 500+ tickers, combining FinBERT sentiment from 3+ live financial news sources with quantitative backtesting over Django REST and WebSockets."
+      "summary": "Paired CrewAI agents with FinBERT sentiment analysis over 3+ live news sources, streaming real-time signals via Django REST and WebSockets in under a second."
     },
     {
       "context": "UNIC Software Technology, 2026",
       "metric_before": "hours",
-      "metric_after": "near-instant · <200ms",
-      "title": "Real-time exam proctoring & automated PostgreSQL evaluation",
+      "metric_after": "seconds · <200ms",
+      "title": "Automated exam grading and real-time OpenCV proctoring",
       "url": "https://github.com/YajatPahuja",
-      "summary": "Replaced manual scoring across large-scale government candidate batches with automated RESTful evaluation APIs and deployed an OpenCV proctoring module flagging 5+ anomalies under 200ms."
+      "summary": "Built PostgreSQL-backed REST APIs to grade large government exam batches instantly instead of waiting hours, and shipped an OpenCV proctoring service running under 200ms."
     }
   ],
   "skills": [
@@ -241,7 +241,7 @@
       "year": "2019",
       "tag": "FinTech NLP",
       "url": "https://arxiv.org/abs/1908.10063",
-      "note": "Inspired the sentiment layer in StockPulse for scoring live financial news."
+      "note": "Used this as the sentiment scoring layer in StockPulse."
     },
     {
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
@@ -249,7 +249,7 @@
       "year": "2020",
       "tag": "RAG",
       "url": "https://arxiv.org/abs/2005.11401",
-      "note": "Foundational architecture behind Legal Aide's multi-stage retrieval pipeline."
+      "note": "Baseline retrieval design we extended with reranking in Legal Aide."
     },
     {
       "title": "Attention Is All You Need",
@@ -257,7 +257,7 @@
       "year": "2017",
       "tag": "Transformers",
       "url": "https://arxiv.org/abs/1706.03762",
-      "note": "Core transformer mechanics used in both LLM agents and DiT circuit analysis."
+      "note": "Core attention mechanics used across my NLP and DiT projects."
     },
     {
       "title": "Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms",
@@ -265,7 +265,7 @@
       "year": "2024",
       "tag": "Mech Interp",
       "url": "https://arxiv.org/abs/2403.17806",
-      "note": "Edge Attribution Patching with Integrated Gradients—used in my FLUX.1-dev concept erasure pipeline."
+      "note": "The circuit scoring method behind my FLUX.1-dev concept erasure pipeline."
     }
   ],
   "bookshelf": [
@@ -280,9 +280,9 @@
       "text_color": "#09090b",
       "height": 176,
       "quotes": [
-        "If an application is to be reliable, it must continue to work correctly even when things go wrong—faults are inevitable in distributed payment systems.",
-        "Idempotency and immutable append-only logs turn chaotic network retries into deterministic financial state.",
-        "Data outlives code. Choosing the right consistency model today saves years of reconciliation pain tomorrow."
+        "If an application is to be reliable, it must continue to work correctly even when things go wrong.",
+        "Append-only logs and idempotent writes are what keep distributed systems sane when networks fail.",
+        "Data outlives code. Picking the right consistency model early saves years of painful migrations."
       ]
     },
     {
@@ -297,8 +297,8 @@
       "height": 188,
       "quotes": [
         "Doing well with money has a little to do with how smart you are and a lot to do with how you behave.",
-        "Planning is important, but the most important part of every plan is to plan on the plan not going according to plan.",
-        "Compounding doesn't rely on earning huge returns—it relies on pretty good returns sustained uninterrupted for the longest time."
+        "The most important part of every plan is planning on your plan not going according to plan.",
+        "Compounding works best when you give a good system years to run uninterrupted."
       ]
     },
     {
@@ -312,9 +312,9 @@
       "text_color": "#38bdf8",
       "height": 196,
       "quotes": [
-        "In a payment system, double-entry bookkeeping and idempotency keys are non-negotiable—never lose or double-charge a cent.",
-        "Every architecture is a set of trade-offs between latency, consistency, availability, and operational simplicity.",
-        "Rate limiting at the edge protects downstream ledgers from cascading failures during traffic spikes."
+        "In a payment system, idempotency keys and double-entry ledgers ensure you never double-charge or lose a cent.",
+        "Every architecture is a trade-off between latency, consistency, and operational simplicity.",
+        "Rate limiting at the edge protects downstream databases from cascading failures."
       ]
     },
     {
@@ -328,9 +328,9 @@
       "text_color": "#18181b",
       "height": 182,
       "quotes": [
-        "Every moment in business happens only once. Doing what someone else already knows how to do takes the world from 1 to n.",
-        "Technology is miraculous because it allows us to do more with less, scaling our fundamental capabilities.",
-        "Great companies are built on a secret: something important that very few people agree with you on."
+        "Doing what someone else already knows how to do takes the world from 1 to n. Creating something new takes it from 0 to 1.",
+        "Technology matters because it lets you do more with less.",
+        "Great companies are built on something true that most people don't believe yet."
       ]
     },
     {
@@ -344,9 +344,9 @@
       "text_color": "#ecfccb",
       "height": 204,
       "quotes": [
-        "Don't live with broken windows. Fix bad designs, wrong decisions, and poor code when you see them.",
-        "Good enough software is often better than chasing mythical perfection—ship, measure, and iterate.",
-        "Always design for concurrency and failure from day one; recovery is a feature, not an afterthought."
+        "Don't live with broken windows. Fix bad designs and poor code as soon as you see them.",
+        "Good enough software shipped today beats mythical perfection next year.",
+        "Design for concurrency and failure from day one; recovery is part of the system."
       ]
     }
   ],
@@ -356,14 +356,14 @@
       "event": "NVIDIA SatHack",
       "badge": "nvidia",
       "metric": "1st / 1,500+",
-      "detail": "Surpassed 1,500+ participants nationwide"
+      "detail": "Placed first among 1,500+ participants"
     },
     {
       "title": "Finalist (Top 1%)",
       "event": "Microsoft BhashaBandhu Hackathon",
       "badge": "microsoft",
       "metric": "Top 1% / 1,000+",
-      "detail": "Selected from 1,000+ teams for multilingual AI innovation"
+      "detail": "Top 1% of 1,000+ teams for multilingual AI"
     },
     {
       "title": "Top 30 Nationwide",
@@ -377,14 +377,14 @@
       "event": "brAInwave Hackathon",
       "badge": "brainwave",
       "metric": "2nd / 2,200+",
-      "detail": "Built quantitative ML trading models against 2,200+ teams"
+      "detail": "2nd place in ML Trading out of 2,200+ teams"
     },
     {
       "title": "Innovation Award",
       "event": "Hack Innovate, MNIT Bhopal",
       "badge": "mnit",
       "metric": "Award / 250+",
-      "detail": "Recognized for technical execution among 250+ teams"
+      "detail": "Awarded among 250+ teams"
     }
   ],
   "education": {
