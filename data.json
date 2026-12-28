@@ -8,19 +8,26 @@
     "role": "Software Engineer · FinTech & AI",
     "bio_paragraphs": [
       "Incoming Software Engineering Intern at <strong>Razorpay</strong> (Jan 2027). I've built cross-border payment backends at <strong>Celeriz</strong> and real-time evaluation systems at <strong>UNIC Software Technology</strong>, and I created <strong>Arthrakshak</strong> and <strong>StockPulse</strong>.",
-      "Focused on FinTech infrastructure, payments, and applied AI. Based in India, studying Computer Engineering at <strong>Thapar Institute</strong> (CGPA 8.73)."
+      "Focused on FinTech infrastructure, payments, and applied AI. Based in India, studying Computer Engineering at <strong>Thapar Institute</strong> (CGPA 8.73 · LeetCode Knight 1,900+)."
     ],
     "email": "yajatpahuja@gmail.com",
     "github": "https://github.com/YajatPahuja",
     "linkedin": "https://www.linkedin.com/in/yajat-pahuja-275a30275/",
     "leetcode": "https://leetcode.com/u/yajatpahuja/"
   },
+  "recruiter_strip": [
+    { "label": "Next Role", "value": "Razorpay · Jan '27" },
+    { "label": "FinTech Scale", "value": "1,000+ ACH Users" },
+    { "label": "SEBI FinTech", "value": "Top 30 / 1,000+" },
+    { "label": "DSA Rating", "value": "1,900+ Knight" }
+  ],
   "experience": [
     {
       "period": "Jan 2027 – Present",
       "duration": "Incoming",
       "role": "Software Engineering Intern",
       "company": "Razorpay",
+      "logo": "razorpay",
       "location": "Bengaluru, India",
       "highlight": true,
       "summary": "Joining Razorpay's engineering team in January 2027 to build scalable FinTech and payment infrastructure.",
@@ -33,6 +40,7 @@
       "duration": "6 months",
       "role": "AI & Backend Developer",
       "company": "Celeriz",
+      "logo": "celeriz",
       "location": "San Francisco, CA (Remote)",
       "highlight": false,
       "summary": "Built payment rails and conversational automation for a stablecoin-based cross-border payments platform.",
@@ -46,6 +54,7 @@
       "duration": "2 months",
       "role": "Software Engineering Intern",
       "company": "UNIC Software Technology",
+      "logo": "unic",
       "location": "New Delhi, India",
       "highlight": false,
       "summary": "Engineered real-time computer vision proctoring and automated grading pipelines for state-level government recruitment exams.",
@@ -53,6 +62,84 @@
         "Detected <strong>5+ behavioral anomalies</strong> (gaze deviation, face absence, unauthorized persons) in real time at <strong>&lt;200ms latency</strong> using OpenCV.",
         "Cut MCQ result turnaround from <strong>hours to near-instant</strong> by building automated RESTful evaluation APIs on PostgreSQL."
       ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "arthrakshak",
+      "name": "Arthrakshak",
+      "version": "v1.2.0",
+      "subtitle": "Serverless KYC & fraud-aware trading platform at the edge",
+      "metric_line": "Ranked Top 30 of 1,000+ teams at SEBI Global FinTech Fest · <100ms edge API latency",
+      "preview": "/static/previews/arthrakshak.svg",
+      "commits": 84,
+      "sparkline": [2, 4, 3, 6, 8, 5, 9, 10, 7, 12, 8, 6],
+      "command": "git clone https://github.com/YajatPahuja/sebi-hackathon.git",
+      "stack": ["Hono.js", "Cloudflare Workers", "JWT", "React"],
+      "code_url": "https://github.com/YajatPahuja/sebi-hackathon",
+      "demo_url": "https://github.com/YajatPahuja/sebi-hackathon",
+      "case_study": {
+        "problem": "Retail trading platforms often suffer from high API latency and weak pre-trade fraud/KYC verification.",
+        "architecture": "Deployed Hono.js microservices on Cloudflare Workers with stateless JWT auth, PAN-based KYC onboarding, real-time portfolio tracking, and immutable audit-trail logging.",
+        "impact": "Achieved <100ms API response times globally at the edge and placed Top 30 nationwide among 1,000+ teams, pitching directly to SEBI, BSE, and NSDL executives."
+      }
+    },
+    {
+      "id": "stockpulse",
+      "name": "StockPulse",
+      "version": "v1.0.4",
+      "subtitle": "Multi-agent market analysis & real-time signal engine",
+      "metric_line": "500+ tickers analyzed in parallel · sub-second WebSocket signal delivery across 3+ news feeds",
+      "preview": "/static/previews/stockpulse.svg",
+      "commits": 112,
+      "sparkline": [3, 5, 4, 7, 6, 9, 11, 8, 12, 10, 9, 11],
+      "command": "git clone https://github.com/YajatPahuja/StockPulse.git",
+      "stack": ["CrewAI", "Django REST", "FinBERT", "WebSockets"],
+      "code_url": "https://github.com/YajatPahuja/StockPulse",
+      "demo_url": null,
+      "case_study": {
+        "problem": "Quantitative signals miss breaking financial news sentiment, while naive LLM wrappers are too slow for live market feeds.",
+        "architecture": "Built a dual-layer pipeline combining FinBERT financial sentiment scoring with quantitative backtesting orchestrated by parallel CrewAI agents and streamed via Django REST + WebSockets.",
+        "impact": "Monitors 500+ tickers concurrently and ingests 3+ live financial data sources with sub-second signal generation latency."
+      }
+    },
+    {
+      "id": "legalaide",
+      "name": "Legal Aide",
+      "version": "v1.1.0",
+      "subtitle": "4-stage hybrid RAG pipeline with rhetorical chunking",
+      "metric_line": "Doubled MAP from 14.4% to 28.8% and reached 44.6% NDCG@10 on AILA 2019",
+      "preview": "/static/previews/legalaide.svg",
+      "commits": 64,
+      "sparkline": [1, 3, 5, 4, 7, 8, 6, 9, 10, 7, 5, 4],
+      "command": "git clone https://github.com/YajatPahuja/LegalAide.git",
+      "stack": ["LangChain", "Cross-Encoder", "BM25", "RAG"],
+      "code_url": "https://github.com/YajatPahuja/LegalAide",
+      "demo_url": null,
+      "case_study": {
+        "problem": "Standard fixed-size chunking breaks legal reasoning across statutes and precedents, hurting multi-hop retrieval accuracy.",
+        "architecture": "Engineered a 13-role rhetorical chunking taxonomy with NER-scrubbed BM25 tokenization and a 4-stage pipeline (BM25 → dense → hybrid RRF → cross-encoder reranking) over 2,000+ documents.",
+        "impact": "Doubled retrieval MAP (14.4% → 28.8%), lifted statute retrieval MAP by 3.4%, and achieved 44.6% NDCG@10 on AILA 2019."
+      }
+    },
+    {
+      "id": "dit-erasure",
+      "name": "Concept Erasure in DiT",
+      "version": "research",
+      "subtitle": "Surgical concept removal in FLUX.1-dev without fine-tuning",
+      "metric_line": "Benchmarked against 7 baselines on I2P (4,703 prompts), Ring-A-Bell, MMA-Diffusion & COCO-5K",
+      "preview": "/static/previews/dit.svg",
+      "commits": 48,
+      "sparkline": [2, 2, 4, 6, 5, 8, 7, 6, 5, 4, 3, 5],
+      "command": "git clone https://github.com/YajatPahuja/erasing-concepts-in-Dit.git",
+      "stack": ["PyTorch", "FLUX.1-dev", "EAP-IG"],
+      "code_url": "https://github.com/YajatPahuja/erasing-concepts-in-Dit",
+      "demo_url": null,
+      "case_study": {
+        "problem": "Full fine-tuning of Diffusion Transformers for safety degrades general image quality and is compute-expensive.",
+        "architecture": "Designed a 4-phase circuit discovery pipeline using EAP-IG edge scoring across 25 prompts × all timesteps to isolate and ablate concept-specific attention subgraphs.",
+        "impact": "Outperformed or matched 7 safety baselines (ShieldGemma, Llama Guard 3, SAEUron) across 4 standard safety benchmarks with zero retraining."
+      }
     }
   ],
   "highlights": [
@@ -87,22 +174,6 @@
       "title": "Real-time exam proctoring & automated PostgreSQL evaluation",
       "url": "https://github.com/YajatPahuja",
       "summary": "Replaced manual scoring across large-scale government candidate batches with automated RESTful evaluation APIs and deployed an OpenCV proctoring module flagging 5+ anomalies under 200ms."
-    },
-    {
-      "context": "Legal Tech RAG",
-      "metric_before": "MAP 14.4%",
-      "metric_after": "28.8% · 44.6% NDCG@10",
-      "title": "Legal Aide: 4-stage hybrid retrieval with rhetorical chunking",
-      "url": "https://github.com/YajatPahuja/LegalAide",
-      "summary": "Designed a 4-stage pipeline (BM25 → dense → hybrid RRF → cross-encoder reranking) with a 13-role rhetorical chunking taxonomy over 2,000+ legal documents, doubling MAP on AILA 2019."
-    },
-    {
-      "context": "Generative AI Safety",
-      "metric_before": "full fine-tune",
-      "metric_after": "0-retrain · 7 baselines",
-      "title": "Concept Erasure in Diffusion Transformers (FLUX.1-dev)",
-      "url": "https://github.com/YajatPahuja/erasing-concepts-in-Dit",
-      "summary": "Built a 4-phase EAP-IG circuit discovery pipeline across 25 prompts × all timesteps to isolate and erase target concepts in DiT attention subgraphs, benchmarked against 7 baselines."
     }
   ],
   "skills": [
@@ -199,55 +270,121 @@
   ],
   "bookshelf": [
     {
+      "id": "ddia",
       "title": "Designing Data-Intensive Applications",
+      "spine_title": "DATA-INTENSIVE APPS",
       "author": "Martin Kleppmann",
-      "tag": "Systems",
-      "note": "The bible for distributed consensus, audit logs, and reliable payment backends."
+      "spine_author": "KLEPPMANN",
+      "color": "#ea580c",
+      "band": "#3b82f6",
+      "text_color": "#09090b",
+      "height": 176,
+      "quotes": [
+        "If an application is to be reliable, it must continue to work correctly even when things go wrong—faults are inevitable in distributed payment systems.",
+        "Idempotency and immutable append-only logs turn chaotic network retries into deterministic financial state.",
+        "Data outlives code. Choosing the right consistency model today saves years of reconciliation pain tomorrow."
+      ]
     },
     {
+      "id": "psychology-of-money",
       "title": "The Psychology of Money",
+      "spine_title": "PSYCHOLOGY OF MONEY",
       "author": "Morgan Housel",
-      "tag": "FinTech",
-      "note": "Sharp mental models on risk, compounding, and how people actually interact with financial systems."
+      "spine_author": "HOUSEL",
+      "color": "#1d4ed8",
+      "band": "#facc15",
+      "text_color": "#f8fafc",
+      "height": 188,
+      "quotes": [
+        "Doing well with money has a little to do with how smart you are and a lot to do with how you behave.",
+        "Planning is important, but the most important part of every plan is to plan on the plan not going according to plan.",
+        "Compounding doesn't rely on earning huge returns—it relies on pretty good returns sustained uninterrupted for the longest time."
+      ]
     },
     {
-      "title": "System Design Interview (Vol. 1 & 2)",
+      "id": "system-design",
+      "title": "System Design Interview",
+      "spine_title": "SYSTEM DESIGN",
       "author": "Alex Xu",
-      "tag": "Architecture",
-      "note": "Great breakdown of payment systems, idempotency keys, rate limiters, and distributed ledgers."
+      "spine_author": "ALEX XU",
+      "color": "#111827",
+      "band": "#ef4444",
+      "text_color": "#38bdf8",
+      "height": 196,
+      "quotes": [
+        "In a payment system, double-entry bookkeeping and idempotency keys are non-negotiable—never lose or double-charge a cent.",
+        "Every architecture is a set of trade-offs between latency, consistency, availability, and operational simplicity.",
+        "Rate limiting at the edge protects downstream ledgers from cascading failures during traffic spikes."
+      ]
     },
     {
+      "id": "zero-to-one",
+      "title": "Zero to One",
+      "spine_title": "ZERO TO ONE",
+      "author": "Peter Thiel",
+      "spine_author": "THIEL",
+      "color": "#f5f5f4",
+      "band": "#a16207",
+      "text_color": "#18181b",
+      "height": 182,
+      "quotes": [
+        "Every moment in business happens only once. Doing what someone else already knows how to do takes the world from 1 to n.",
+        "Technology is miraculous because it allows us to do more with less, scaling our fundamental capabilities.",
+        "Great companies are built on a secret: something important that very few people agree with you on."
+      ]
+    },
+    {
+      "id": "pragmatic",
       "title": "The Pragmatic Programmer",
-      "author": "David Thomas & Andrew Hunt",
-      "tag": "Craft",
-      "note": "Timeless habits for shipping clean, maintainable software."
+      "spine_title": "PRAGMATIC PROGRAMMER",
+      "author": "Hunt & Thomas",
+      "spine_author": "HUNT",
+      "color": "#14532d",
+      "band": "#84cc16",
+      "text_color": "#ecfccb",
+      "height": 204,
+      "quotes": [
+        "Don't live with broken windows. Fix bad designs, wrong decisions, and poor code when you see them.",
+        "Good enough software is often better than chasing mythical perfection—ship, measure, and iterate.",
+        "Always design for concurrency and failure from day one; recovery is a feature, not an afterthought."
+      ]
     }
   ],
   "achievements": [
     {
       "title": "Overall Winner — Open Innovation",
       "event": "NVIDIA SatHack",
-      "detail": "Surpassed 1,500+ participants"
+      "badge": "nvidia",
+      "metric": "1st / 1,500+",
+      "detail": "Surpassed 1,500+ participants nationwide"
     },
     {
       "title": "Finalist (Top 1%)",
       "event": "Microsoft BhashaBandhu Hackathon",
-      "detail": "Chosen from 1,000+ teams for multilingual AI"
+      "badge": "microsoft",
+      "metric": "Top 1% / 1,000+",
+      "detail": "Selected from 1,000+ teams for multilingual AI innovation"
     },
     {
       "title": "Top 30 Nationwide",
       "event": "SEBI Global FinTech Fest",
-      "detail": "Pitched to SEBI, BSE & NSDL executives (1,000+ teams)"
+      "badge": "sebi",
+      "metric": "Top 30 / 1,000+",
+      "detail": "Pitched Arthrakshak to SEBI, BSE & NSDL executives"
     },
     {
       "title": "Runner-up — ML Trading Track",
       "event": "brAInwave Hackathon",
-      "detail": "Competed against 2,200+ teams"
+      "badge": "brainwave",
+      "metric": "2nd / 2,200+",
+      "detail": "Built quantitative ML trading models against 2,200+ teams"
     },
     {
       "title": "Innovation Award",
       "event": "Hack Innovate, MNIT Bhopal",
-      "detail": "Among 250+ teams"
+      "badge": "mnit",
+      "metric": "Award / 250+",
+      "detail": "Recognized for technical execution among 250+ teams"
     }
   ],
   "education": {

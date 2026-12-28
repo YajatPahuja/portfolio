@@ -7,23 +7,22 @@
   <meta name="description" content="{{ data.meta.description }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <!-- Left-edge scroll-progress ruler -->
   <aside class="scroll-ruler" id="scrollRuler" aria-hidden="true"></aside>
 
   <main class="page-frame">
-    <!-- Hero Card -->
+    <!-- Hero -->
     <section class="hero-section" id="hero">
       <div class="banner-wrap">
-        <img src="/static/banner.svg" alt="Topographic contour banner" class="banner-img" />
+        <img src="/static/banner.svg" alt="Animated topographic contour banner" class="banner-img" />
       </div>
 
       <div class="hero-body">
         <div class="avatar-row">
-          <img src="/static/avatar.svg" alt="{{ data.hero.name }}" class="avatar-img" />
+          <img src="/static/avatar.jpg" onerror="this.src='/static/avatar.svg'" alt="{{ data.hero.name }}" class="avatar-img" />
         </div>
 
         <div class="hero-header">
@@ -42,6 +41,16 @@
         <div class="hero-bio">
           {% for p in data.hero.bio_paragraphs %}
           <p>{{ p | safe }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Recruiter Quick-Scan Strip -->
+        <div class="recruiter-strip">
+          {% for stat in data.recruiter_strip %}
+          <div class="recruiter-chip">
+            <span class="rc-label">{{ stat.label }}</span>
+            <span class="rc-val">{{ stat.value }}</span>
+          </div>
           {% endfor %}
         </div>
 
@@ -98,14 +107,80 @@
             <div class="exp-duration {% if exp.highlight %}badge-accent{% endif %}">{{ exp.duration }}</div>
           </div>
           <div class="exp-main">
-            <h3>{{ exp.role }} <span class="muted">at</span> <span class="company-name">{{ exp.company }}</span></h3>
-            <div class="exp-location">{{ exp.location }}</div>
+            <div class="exp-company-head">
+              <div class="org-badge org-{{ exp.logo }}">
+                {% if exp.logo == "razorpay" %}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2L6 13.5h5.5L9.5 22l9-12H13l1.5-8z"/></svg>
+                {% elif exp.logo == "celeriz" %}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>
+                {% else %}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>
+                {% endif %}
+              </div>
+              <div>
+                <h3>{{ exp.role }} <span class="muted">at</span> <span class="company-name">{{ exp.company }}</span></h3>
+                <div class="exp-location">{{ exp.location }}</div>
+              </div>
+            </div>
             <p class="exp-summary">{{ exp.summary }}</p>
             <ul class="exp-bullets">
               {% for b in exp.bullets %}
               <li>{{ b | safe }}</li>
               {% endfor %}
             </ul>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Selected Projects (Thumbnails + Sparklines + Case Study) -->
+    <section id="projects">
+      <div class="section-band">
+        <h2>Selected Projects</h2>
+      </div>
+      <div class="section-content">
+        {% for proj in data.projects %}
+        <article class="project-row {% if not loop.last %}has-divider{% endif %}">
+          <a href="{{ proj.code_url }}" target="_blank" rel="noopener" class="project-thumb-wrap">
+            <img src="{{ proj.preview }}" alt="{{ proj.name }} preview" class="project-thumb" />
+          </a>
+
+          <div class="project-body">
+            <div class="project-head">
+              <a href="{{ proj.code_url }}" target="_blank" rel="noopener" class="project-title">{{ proj.name }}</a>
+              <span class="version-pill">{{ proj.version }}</span>
+              <span class="arrow-muted">→</span>
+            </div>
+            <div class="project-subtitle">{{ proj.subtitle }}</div>
+            <p class="project-metric">{{ proj.metric_line }}</p>
+
+            <!-- Commit Sparkline -->
+            <div class="sparkline-row">
+              <div class="sparkline-bars" aria-hidden="true">
+                {% for val in proj.sparkline %}
+                <span class="sp-bar {% if val >= 8 %}sp-bright{% endif %}" style="height: {{ val * 1.6 }}px"></span>
+                {% endfor %}
+              </div>
+              <span class="commits-label">{{ proj.commits }} commits</span>
+            </div>
+
+            <!-- Copyable command -->
+            <div class="cmd-box">
+              <code>$ {{ proj.command }}</code>
+              <button class="cmd-copy-btn" data-cmd="{{ proj.command }}">Copy</button>
+            </div>
+
+            <div class="project-footer">
+              <span class="project-stack">{{ proj.stack | join("  |  ") }}</span>
+              <div class="project-actions">
+                <button class="btn btn-secondary btn-xs case-study-btn" data-project-id="{{ proj.id }}">Case study</button>
+                <a href="{{ proj.code_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-xs">Code ↗</a>
+                {% if proj.demo_url %}
+                <a href="{{ proj.demo_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-xs">Demo ↗</a>
+                {% endif %}
+              </div>
+            </div>
           </div>
         </article>
         {% endfor %}
@@ -186,23 +261,48 @@
       </div>
     </section>
 
-    <!-- Bookshelf -->
+    <!-- Interactive 3D Bookshelf -->
     <section id="bookshelf">
       <div class="section-band">
         <h2>Bookshelf</h2>
       </div>
-      <div class="section-content">
-        <div class="books-grid">
-          {% for book in data.bookshelf %}
-          <article class="book-card">
-            <div class="book-top">
-              <span class="book-title">{{ book.title }}</span>
-              <span class="tag-pill">{{ book.tag }}</span>
+      <div class="section-content bookshelf-stage">
+        <div class="shelf-wrap">
+          <div class="spines-row" id="bookSpines">
+            {% for book in data.bookshelf %}
+            <button
+              class="book-spine {% if loop.first %}active{% endif %}"
+              data-book-idx="{{ loop.index0 }}"
+              style="--spine-bg: {{ book.color }}; --spine-band: {{ book.band }}; --spine-text: {{ book.text_color }}; height: {{ book.height }}px;"
+              title="Open {{ book.title }}"
+            >
+              <span class="spine-title">{{ book.spine_title }}</span>
+              <span class="spine-author">{{ book.spine_author }}</span>
+              <span class="spine-base"></span>
+            </button>
+            {% endfor %}
+          </div>
+          <div class="wooden-shelf"></div>
+        </div>
+
+        <div class="open-book-wrap" id="openBookWrap">
+          <div class="open-book" id="openBook" title="Click to turn the page">
+            <div class="book-page page-left">
+              <div class="page-center">
+                <h3 class="open-book-title" id="bookTitle"></h3>
+                <div class="book-rule"></div>
+                <p class="open-book-author" id="bookAuthor"></p>
+              </div>
+              <span class="page-hint">Click the book to turn the page</span>
             </div>
-            <div class="book-author">{{ book.author }}</div>
-            <p class="book-note">{{ book.note }}</p>
-          </article>
-          {% endfor %}
+            <div class="book-spine-crease"></div>
+            <div class="book-page page-right" id="bookRightPage">
+              <div class="page-header-caps" id="bookHeaderCaps"></div>
+              <blockquote class="book-quote" id="bookQuote"></blockquote>
+              <div class="page-num" id="bookPageNum">1</div>
+            </div>
+          </div>
+          <button class="put-back-btn" id="putBookBackBtn">put it back</button>
         </div>
       </div>
     </section>
@@ -215,9 +315,14 @@
       <div class="section-content">
         <div class="edu-card has-divider">
           <div class="edu-top">
-            <div>
-              <h3>{{ data.education.school }}</h3>
-              <p class="edu-degree">{{ data.education.degree }}</p>
+            <div class="exp-company-head">
+              <div class="org-badge org-thapar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div>
+                <h3>{{ data.education.school }}</h3>
+                <p class="edu-degree">{{ data.education.degree }}</p>
+              </div>
             </div>
             <div class="edu-right">
               <div>{{ data.education.period }}</div>
@@ -227,14 +332,32 @@
           <p class="edu-highlights">{{ data.education.highlights }}</p>
         </div>
 
-        <ul class="ach-list">
+        <div class="ach-grid">
           {% for ach in data.achievements %}
-          <li>
-            <span class="ach-title">{{ ach.title }}</span>
-            <span class="muted">· {{ ach.event }} · {{ ach.detail }}</span>
-          </li>
+          <div class="ach-card">
+            <div class="org-badge org-{{ ach.badge }}">
+              {% if ach.badge == "nvidia" %}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+              {% elif ach.badge == "microsoft" %}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/></svg>
+              {% elif ach.badge == "sebi" %}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+              {% elif ach.badge == "brainwave" %}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              {% else %}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              {% endif %}
+            </div>
+            <div class="ach-body">
+              <div class="ach-top">
+                <span class="ach-title">{{ ach.title }}</span>
+                <span class="tag-pill">{{ ach.metric }}</span>
+              </div>
+              <div class="ach-meta">{{ ach.event }} · {{ ach.detail }}</div>
+            </div>
+          </div>
           {% endfor %}
-        </ul>
+        </div>
       </div>
     </section>
 
@@ -253,6 +376,17 @@
         <button class="modal-esc" id="closeSearchBtn">ESC</button>
       </div>
       <div class="modal-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop is-hidden" id="caseStudyModal" role="dialog" aria-modal="true" aria-label="Project case study">
+    <div class="modal-box case-modal-box">
+      <div class="modal-input-row case-modal-head">
+        <span id="csTitle" class="case-modal-title"></span>
+        <button class="modal-esc" id="closeCaseStudyBtn">ESC</button>
+      </div>
+      <div class="case-modal-body" id="csBody"></div>
     </div>
   </div>
 
