@@ -20,17 +20,33 @@
   <main class="page-frame">
     <!-- Hero -->
     <section class="hero-section" id="hero">
-      <div class="banner-wrap">
-        <img src="/static/banner.png" onerror="this.src='/static/banner.svg'" alt="Topographic contour banner"
-          class="banner-img" />
+      <div class="banner-stage">
+        <div class="banner-wrap">
+          <img src="/static/banner.png" onerror="this.src='/static/banner.svg'" alt="Topographic contour banner"
+            class="banner-img" />
+        </div>
+
+        <button type="button" class="mascot" id="mascot" aria-label="Show another line about {{ data.hero.name }}"
+          data-lines='{{ data.hero.avatar_lines | tojson }}'>
+          <span class="mascot-figure">
+            <img src="/static/avatar.webp" alt="" width="720" height="658" />
+            <svg class="mascot-glint" viewBox="0 0 998 912" aria-hidden="true">
+              <clipPath id="lenses">
+                <path d="M443 225L563 232L552 297L460 295ZM591 249L673 258L662 318L604 313Z" />
+              </clipPath>
+              <g clip-path="url(#lenses)">
+                <path class="glint-bar" d="M400 200h34l-60 140h-34zM448 200h12l-60 140h-12z" />
+              </g>
+            </svg>
+          </span>
+          <span class="mascot-bubble">
+            <span class="mascot-text" aria-live="polite">{{ data.hero.avatar_lines[0] }}</span>
+            <span class="mascot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </span>
+        </button>
       </div>
 
       <div class="hero-body">
-        <div class="avatar-row">
-          <img src="/static/avatar.svg" alt="{{ data.hero.name }}"
-            class="avatar-img" />
-        </div>
-
         <div class="hero-header">
           <div>
             <h1 class="hero-name">{{ data.hero.name }}</h1>

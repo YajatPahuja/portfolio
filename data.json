@@ -6,6 +6,7 @@
   "hero": {
     "name": "Yajat Pahuja",
     "role": "Software Engineer",
+    "avatar_lines": ["I am Yajat", "I build payment backends", "I tinker with applied AI", "Razorpay intern from Jan '27"],
     "bio_paragraphs": [
       "Final-year Computer Engineering student at <strong>Thapar Institute</strong> (CGPA 8.73), building payment backends and applied AI. Joining <strong>Razorpay</strong> as a Software Engineering Intern in January 2027."
     ],

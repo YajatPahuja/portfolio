@@ -163,7 +163,7 @@ strong {
 
 /* Hero */
 .banner-wrap {
-  height: 200px;
+  height: 264px;
   width: 100%;
   overflow: hidden;
   border-bottom: 1px dashed var(--border);
@@ -176,25 +176,130 @@ strong {
   display: block;
 }
 
-.hero-body {
-  padding: 0 28px 28px;
-}
-
-.avatar-row {
-  margin-top: -48px;
-  margin-bottom: 14px;
+/* Hero mascot: stands on the banner's bottom rule */
+.banner-stage {
   position: relative;
-  z-index: 2;
 }
 
-.avatar-img {
-  width: 94px;
-  height: 94px;
-  border-radius: 9999px;
-  border: 3px solid var(--bg-frame);
-  background: var(--bg-frame);
-  object-fit: cover;
-  display: block;
+.mascot {
+  --size: 250px;
+  position: absolute;
+  left: 22px;
+  bottom: 1px;
+  width: var(--size);
+  aspect-ratio: 998 / 912;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mascot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* clip only the bottom, so he rises from behind the rule */
+.mascot-figure {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-40px -40px 0 -40px);
+}
+
+.mascot-figure img,
+.mascot-glint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: mascot-rise 0.7s cubic-bezier(0.2, 1.35, 0.4, 1) 0.15s backwards,
+    mascot-breathe 4.5s ease-in-out 1.2s infinite;
+  transition: rotate 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.mascot-figure img {
+  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.75));
+}
+
+.mascot:hover .mascot-figure img,
+.mascot:hover .mascot-glint {
+  rotate: -3deg;
+}
+
+.glint-bar {
+  fill: #fff;
+  opacity: 0.85;
+  animation: mascot-glint 6s ease-in-out 1.1s infinite both;
+}
+
+.mascot-bubble {
+  position: absolute;
+  left: 76%;
+  top: 14%;
+  display: grid;
+  padding: 9px 15px;
+  border-radius: 16px 16px 16px 4px;
+  background: #ececee;
+  color: #09090b;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  transform-origin: 0 100%;
+  animation: mascot-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s backwards;
+}
+
+.mascot-text,
+.mascot-dots {
+  grid-area: 1 / 1;
+}
+
+.mascot-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  visibility: hidden;
+}
+
+.mascot-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #52525b;
+  animation: mascot-dot 0.6s ease-in-out infinite alternate;
+}
+
+.mascot-dots i:nth-child(2) { animation-delay: 0.15s; }
+.mascot-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+.mascot.is-typing .mascot-text { visibility: hidden; }
+.mascot.is-typing .mascot-dots { visibility: visible; }
+
+@keyframes mascot-rise { from { transform: translateY(105%); } }
+@keyframes mascot-breathe { 50% { transform: scale(1.006, 1.018); } }
+@keyframes mascot-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes mascot-dot { to { transform: translateY(-4px); opacity: 0.35; } }
+@keyframes mascot-glint {
+  0% { transform: translateX(0); }
+  16%, 100% { transform: translateX(380px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot *,
+  .mascot-figure img {
+    animation: none !important;
+    transition: none !important;
+  }
+  .glint-bar { display: none; }
+}
+
+.hero-body {
+  padding: 22px 28px 28px;
 }
 
 .hero-header {
@@ -1439,7 +1544,7 @@ strong {
 /* Mobile Responsiveness */
 @media (max-width: 640px) {
   .hero-body {
-    padding: 0 16px 24px;
+    padding: 18px 16px 24px;
   }
 
   .section-band,
@@ -1450,16 +1555,16 @@ strong {
   }
 
   .banner-wrap {
-    height: 150px;
+    height: 200px;
   }
 
-  .avatar-img {
-    width: 78px;
-    height: 78px;
+  .mascot {
+    --size: 172px;
+    left: 10px;
   }
 
-  .avatar-row {
-    margin-top: -39px;
+  .mascot-bubble {
+    font-size: 13px;
   }
 
   .open-book {
@@ -1479,5 +1584,15 @@ strong {
 
   .ach-card {
     align-items: flex-start;
+  }
+}
+@media (max-width: 360px) {
+  .mascot {
+    --size: 140px;
+  }
+
+  .mascot-bubble {
+    font-size: 12px;
+    padding: 8px 10px;
   }
 }

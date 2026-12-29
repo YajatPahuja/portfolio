@@ -382,3 +382,31 @@
         }
       });
     }) ();
+
+// Hero mascot: types the intro once, then each click shows the next line
+(function () {
+  const mascot = document.getElementById("mascot");
+  if (!mascot) return;
+  const text = mascot.querySelector(".mascot-text");
+  const lines = JSON.parse(mascot.dataset.lines);
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0;
+  let timer;
+
+  function say(line, wait) {
+    clearTimeout(timer);
+    const show = () => {
+      text.textContent = line;
+      mascot.classList.remove("is-typing");
+    };
+    if (calm.matches) return show();
+    mascot.classList.add("is-typing");
+    timer = setTimeout(show, wait);
+  }
+
+  say(lines[0], 1600);
+  mascot.addEventListener("click", () => {
+    index = (index + 1) % lines.length;
+    say(lines[index], 450);
+  });
+})();
