@@ -1,0 +1,631 @@
+diff --git a/static/app.js b/static/app.js
+index 98b507c..f05c02f 100644
+--- a/static/app.js
++++ b/static/app.js
+@@ -116,65 +116,172 @@
+       const rawData = JSON.parse(document.getElementById("portfolio-data").textContent);
+ 
+       // Interactive 3D Bookshelf
+-      const books = rawData.bookshelf || [];
+-      let activeBookIdx = 0;
+-      let activePageIdx = 0;
+-      const spines = document.querySelectorAll(".book-spine");
+-      const openBookWrap = document.getElementById("openBookWrap");
+-      const openBook = document.getElementById("openBook");
+-      const rightPage = document.getElementById("bookRightPage");
+-      const putBackBtn = document.getElementById("putBookBackBtn");
+-
+-      const turningLeaf = document.getElementById("turningLeaf");
+-
+-      function renderBook(animateFlip = false) {
+-        if (!books.length) return;
+-        const b = books[activeBookIdx];
+-        const quotes = b.quotes || [];
+-        const quote = quotes[activePageIdx % quotes.length] || "";
+-
+-        document.getElementById("bookTitle").textContent = b.title;
+-        document.getElementById("bookAuthor").textContent = b.author;
+-        document.getElementById("bookHeaderCaps").textContent = b.title;
+-        document.getElementById("bookPageNum").textContent = (activePageIdx % quotes.length) + 1;
+-
+-        if (animateFlip && turningLeaf) {
+-          turningLeaf.classList.remove("is-turning");
+-          void turningLeaf.offsetWidth;
+-          turningLeaf.classList.add("is-turning");
+-          setTimeout(() => {
+-            document.getElementById("bookQuote").textContent = quote;
+-          }, 180);
+-        } else {
+-          document.getElementById("bookQuote").textContent = quote;
++      (function initBookshelf() {
++        const books = rawData.bookshelf || [];
++        const stage = document.querySelector(".bookshelf-stage");
++        if (!books.length || !stage) return;
++
++        const $ = (id) => document.getElementById(id);
++        const spines = stage.querySelectorAll(".spines-row .book-spine");
++        const slot = $("bookSlot");
++        const book = $("book3d");
++        const cover = $("bookCover");
++        const leaf = $("turningLeaf");
++        const fans = book.querySelectorAll(".fan");
++        const rightPage = book.querySelector(".page-right");
++        const putBack = $("putBookBackBtn");
++        const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
++
++        let current = null; // index of the book that is off the shelf
++        let page = 0;
++        let busy = false;
++        let size = null;
++
++        const ms = (n) => (calm.matches ? 1 : n);
++
++        // Animate, then keep the final frame as an inline style.
++        async function play(el, frames, options) {
++          const anim = el.animate(frames, { fill: "both", ...options, duration: ms(options.duration), delay: ms(options.delay || 0) });
++          await anim.finished;
++          Object.assign(el.style, { transform: frames[frames.length - 1].transform });
++          anim.cancel();
+         }
+ 
+-        spines.forEach((s, idx) => s.classList.toggle("active", idx === activeBookIdx));
+-        if (openBookWrap) openBookWrap.classList.remove("is-closed");
+-      }
++        // Where the book is, relative to its resting spot in the slot.
++        const pose = (x, y, z, lean, turn, scale) =>
++          `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${lean}deg) scale3d(${scale}, ${scale}, ${scale}) rotateY(${turn}deg)`;
+ 
+-      spines.forEach((spine) => {
+-        spine.addEventListener("click", () => {
+-          activeBookIdx = Number(spine.getAttribute("data-book-idx"));
+-          activePageIdx = 0;
+-          renderBook(true);
+-        });
+-      });
++        function layout(spine) {
++          const area = slot.getBoundingClientRect();
++          const base = stage.getBoundingClientRect();
++          const w = Math.floor(Math.min(area.width / 2 - 6, 260));
++          const h = Math.min(area.height - 16, Math.round(w * 1.5));
++          const scale = spine.offsetHeight / h;
++          const t = spine.offsetWidth / scale;
++          const left = area.left - base.left + (area.width - w) / 2;
++          const top = area.top - base.top + (area.height - h) / 2;
++          book.style.cssText += `;left:${left}px;top:${top}px;--w:${w}px;--h:${h}px;--t:${t}px;--k:${1 / scale}`;
++
++          const r = spine.getBoundingClientRect();
++          const x = r.left + r.width / 2 - base.left - (left + w / 2);
++          const y = r.top + r.height / 2 - base.top - (top + h / 2);
++          const lean = spine.classList.contains("leaning") ? -9 : 0;
++          size = { w, t, x, y, lean, scale };
++        }
++
++        const onShelf = () => pose(size.x, size.y, (-size.w / 2) * size.scale, size.lean, 90, size.scale);
++        const midAir = () => pose(size.x * 0.45, size.y - 70, 60, size.lean / 3, 55, (size.scale + 1) / 2);
++        const facing = () => pose(0, 0, -size.t / 2, 0, 0, 1);
++        const opened = () => pose(size.w / 2, 0, -size.t / 2, 0, 0, 1);
++
++        function fill(i) {
++          const b = books[i];
++          book.style.setProperty("--spine-bg", b.color);
++          book.style.setProperty("--spine-band", b.band);
++          book.style.setProperty("--spine-text", b.text_color);
++          $("flySpineTitle").textContent = b.spine_title;
++          $("flySpineAuthor").textContent = b.spine_author;
++          $("coverTitle").textContent = $("bookTitle").textContent = $("bookHeaderCaps").textContent = b.title;
++          $("coverAuthor").textContent = $("bookAuthor").textContent = b.author;
++          page = 0;
++          showQuote();
++        }
++
++        function showQuote() {
++          const quotes = books[current ?? 0].quotes || [];
++          const n = quotes.length ? page % quotes.length : 0;
++          $("bookQuote").textContent = quotes[n] || "";
++          $("bookPageNum").textContent = n + 1;
++        }
+ 
+-      if (openBook) {
+-        openBook.addEventListener("click", () => {
+-          activePageIdx += 1;
+-          renderBook(true);
++        const swing = (from, to) => [{ transform: `translateZ(var(--hinge)) rotateY(${from}deg)` }, { transform: `translateZ(var(--hinge)) rotateY(${to}deg)` }];
++
++        async function takeOut(i) {
++          const spine = spines[i];
++          spine.classList.add("out"); // lifted and invisible: the 3D copy takes over
++          current = i;
++          fill(i);
++          $("slotHint").hidden = true;
++          book.hidden = false;
++          book.tabIndex = -1;
++          layout(spine);
++          fans.forEach((f) => (f.style.visibility = "hidden"));
++          cover.style.transform = "";
++          rightPage.style.visibility = "hidden"; // stops it bleeding through the cover in flight
++
++          // 1. fly off the shelf, turning from spine to front cover
++          await play(book, [{ transform: onShelf() }, { transform: midAir(), offset: 0.45 }, { transform: facing() }],
++            { duration: 1100, easing: "cubic-bezier(0.45, 0, 0.2, 1)" });
++
++          // 2. open the cover, let a couple of pages fan, slide to center the spread
++          rightPage.style.visibility = "";
++          fans.forEach((f) => (f.style.visibility = "visible"));
++          const ease = "cubic-bezier(0.4, 0, 0.2, 1)";
++          await Promise.all([
++            play(book, [{ transform: facing() }, { transform: opened() }], { duration: 850, easing: ease }),
++            play(cover, swing(0, -180), { duration: 850, easing: ease }),
++            ...[...fans].map((f, n) => play(f, swing(0, -180), { duration: 600, delay: 160 + n * 130, easing: ease })),
++          ]);
++          fans.forEach((f) => (f.style.visibility = "hidden"));
++          book.tabIndex = 0;
++          putBack.hidden = false;
++        }
++
++        async function returnBook() {
++          if (current === null) return;
++          const spine = spines[current];
++          putBack.hidden = true;
++          layout(spine);
++          const ease = "cubic-bezier(0.45, 0, 0.2, 1)";
++          await Promise.all([
++            play(book, [{ transform: opened() }, { transform: facing() }], { duration: 550, easing: ease }),
++            play(cover, swing(-180, 0), { duration: 550, easing: ease }),
++          ]);
++          rightPage.style.visibility = "hidden";
++          await play(book, [{ transform: facing() }, { transform: midAir(), offset: 0.55 }, { transform: onShelf() }],
++            { duration: 800, easing: ease });
++          book.hidden = true;
++          spine.classList.remove("out");
++          $("slotHint").hidden = false;
++          current = null;
++        }
++
++        async function turnPage() {
++          if (current === null) return;
++          leaf.querySelector(".leaf-front").innerHTML = book.querySelector(".page-right").innerHTML.replace(/ id="[^"]*"| aria-live="[^"]*"/g, "");
++          leaf.style.visibility = "visible";
++          page += 1;
++          showQuote(); // the next quote is revealed under the lifting leaf
++          await play(leaf, swing(0, -180), { duration: 700, easing: "cubic-bezier(0.45, 0.05, 0.35, 1)" });
++          leaf.style.visibility = "";
++          leaf.style.transform = "";
++        }
++
++        // One animation at a time, so fast clicks can't tangle the book.
++        async function run(task) {
++          if (busy) return;
++          busy = true;
++          try { await task(); } finally { busy = false; }
++        }
++
++        spines.forEach((spine, i) => spine.addEventListener("click", () => run(async () => {
++          if (current === i) return returnBook();
++          await returnBook();
++          await takeOut(i);
++        })));
++        book.addEventListener("click", () => run(turnPage));
++        book.addEventListener("keydown", (e) => {
++          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(turnPage); }
+         });
+-      }
++        putBack.addEventListener("click", () => run(returnBook));
++        document.addEventListener("keydown", (e) => { if (e.key === "Escape") run(returnBook); });
+ 
+-      if (putBackBtn) {
+-        putBackBtn.addEventListener("click", () => {
+-          spines.forEach((s) => s.classList.remove("active"));
+-          if (openBookWrap) openBookWrap.classList.add("is-closed");
++        window.addEventListener("resize", () => {
++          if (current === null || busy) return;
++          layout(spines[current]);
++          book.style.transform = opened();
+         });
+-      }
+-      renderBook(false);
++      })();
+ 
+       // Case Study Modal
+       const csModal = document.getElementById("caseStudyModal");
+diff --git a/static/styles.css b/static/styles.css
+index 27bc42f..d37760a 100644
+--- a/static/styles.css
++++ b/static/styles.css
+@@ -885,10 +885,12 @@ strong {
+ 
+   /* Interactive 3D Bookshelf */
+   .bookshelf-stage {
++    position: relative;
+     display: grid;
+     grid-template-columns: 240px 1fr;
+-    gap: 28px;
++    gap: 8px 28px;
+     align-items: end;
++    perspective: 1400px;
+   }
+ 
+   @media (max-width: 700px) {
+@@ -928,8 +930,8 @@ strong {
+   }
+ 
+   .book-spine:hover,
+-  .book-spine.active {
+-    transform: translateY(-10px);
++  .book-spine:focus-visible {
++    transform: rotate(var(--lean, 0deg)) translateY(-10px);
+     filter: brightness(1.08);
+   }
+ 
+@@ -970,121 +972,217 @@ strong {
+     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+   }
+ 
+-  .open-book-wrap {
+-    display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-    gap: 12px;
+-    transition: opacity 0.25s ease, transform 0.25s ease;
++  .book-spine.leaning {
++    --lean: -9deg;
++    margin-left: 30px;
++    transform-origin: bottom left;
++    transform: rotate(var(--lean));
+   }
+ 
+-  .open-book-wrap.is-closed {
+-    opacity: 0.35;
+-    transform: scale(0.97);
++  .book-spine.out {
++    visibility: hidden;
++    transition: none;
++    transform: rotate(var(--lean, 0deg)) translateY(-10px);
+   }
+ 
+-  .open-book {
+-    position: relative;
++  .book-slot {
++    min-width: 0;
++    height: 290px;
+     display: grid;
+-    grid-template-columns: 1fr 12px 1fr;
+-    width: 100%;
+-    min-height: 252px;
+-    background: #f6f1e7;
+-    color: #1c1917;
+-    border-radius: 4px;
+-    box-shadow:
+-      3px 0 0 #e6dfd1,
+-      5px 2px 0 #d6cebe,
+-      0 20px 42px rgba(0, 0, 0, 0.58);
++    place-items: center;
++  }
++
++  .slot-hint {
++    color: var(--text-dim);
++    font-size: 13px;
++  }
++
++  /* The book that flies out: a real box with a hinged cover */
++  .book3d {
++    position: absolute;
++    z-index: 20;
++    width: var(--w);
++    height: var(--h);
++    transform-style: preserve-3d;
+     cursor: pointer;
+-    overflow: visible;
+-    perspective: 1400px;
+     user-select: none;
++    color: #292524;
++  }
++
++  .book3d[hidden],
++  .put-back-btn[hidden],
++  .slot-hint[hidden] {
++    display: none;
++  }
++
++  .face {
++    position: absolute;
++    box-sizing: border-box;
++    backface-visibility: hidden;
++    -webkit-backface-visibility: hidden;
++  }
++
++  .face.back,
++  .cover-front,
++  .book3d .page {
++    inset: 0;
+   }
+ 
+-  .book-page {
+-    padding: 22px 20px;
++  .face.back {
++    background: var(--spine-bg);
++    transform: translateZ(calc(var(--t) / -2)) rotateY(180deg);
++  }
++
++  .face.spine {
++    top: 0;
++    left: calc(var(--t) / -2);
++    width: var(--t);
++    height: var(--h);
+     display: flex;
+     flex-direction: column;
++    align-items: center;
+     justify-content: space-between;
+-    font-family: "Newsreader", Georgia, serif;
++    padding: calc(12px * var(--k)) 0 calc(22px * var(--k));
++    color: var(--spine-text);
++    background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 25%, transparent 75%, rgba(0, 0, 0, 0.38)), var(--spine-bg);
++    transform: rotateY(-90deg);
+   }
+ 
+-  .page-left {
+-    background: linear-gradient(90deg, #efe9dc 0%, #f8f4eb 85%, #e5dec9 100%);
+-    text-align: center;
++  .face.spine .spine-title {
++    font-size: calc(8.5px * var(--k));
++    max-height: calc(126px * var(--k));
+   }
+ 
+-  .page-center {
+-    margin: auto 0;
++  .face.spine .spine-author {
++    font-size: calc(7.5px * var(--k));
+   }
+ 
+-  .open-book-title {
+-    font-size: 18px;
+-    font-weight: 600;
+-    color: #1c1917;
+-    line-height: 1.3;
++  .face.spine .spine-base {
++    height: calc(14px * var(--k));
+   }
+ 
+-  .book-rule {
+-    width: 32px;
+-    height: 1px;
+-    background: #d6cfc2;
+-    margin: 12px auto;
++  .edge {
++    background: repeating-linear-gradient(90deg, #f6f1e7 0 2px, #d6cebe 2px 3px);
+   }
+ 
+-  .open-book-author {
+-    font-style: italic;
+-    font-size: 13.5px;
+-    color: #57534e;
++  .edge-right {
++    top: 0;
++    left: calc(var(--w) - var(--t) / 2);
++    width: var(--t);
++    height: var(--h);
++    transform: rotateY(90deg);
+   }
+ 
+-  .page-hint {
+-    font-family: "Inter", sans-serif;
+-    font-size: 11px;
+-    color: #a8a29e;
++  .edge-top,
++  .edge-bottom {
++    left: 0;
++    width: var(--w);
++    height: var(--t);
++    background: #e6dfd1;
+   }
+ 
+-  .book-spine-crease {
+-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.04) 50%, rgba(0, 0, 0, 0.14));
++  .edge-top {
++    top: calc(var(--t) / -2);
++    transform: rotateX(90deg);
+   }
+ 
+-  .page-right {
+-    position: relative;
++  .edge-bottom {
++    top: calc(var(--h) - var(--t) / 2);
++    transform: rotateX(-90deg);
++  }
++
++  .book3d .page {
++    padding: 20px 16px;
++    display: flex;
++    flex-direction: column;
++    justify-content: space-between;
++    overflow: hidden;
++    font-family: "Newsreader", Georgia, serif;
+     background: linear-gradient(90deg, #e7e0d0 0%, #f9f6ef 14%, #f5efe3 100%);
+-    transform-style: preserve-3d;
+   }
+ 
+-  .turning-leaf {
++  .book3d .page-right {
++    transform: translateZ(calc(var(--t) / 2 - 3px));
++    box-shadow: 0 0 45px rgba(255, 214, 150, 0.22);
++  }
++
++  .cover,
++  .leaf {
+     position: absolute;
+     inset: 0;
+-    background: linear-gradient(90deg, #ebe4d6 0%, #faf7f0 25%, #f2ece0 100%);
+     transform-origin: left center;
+-    pointer-events: none;
+-    opacity: 0;
+-    backface-visibility: hidden;
+-    box-shadow: -4px 0 14px rgba(0, 0, 0, 0.12);
++    transform-style: preserve-3d;
+   }
+ 
+-  .turning-leaf.is-turning {
+-    animation: leafFlip 0.45s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
++  .cover {
++    --hinge: calc(var(--t) / 2 + 1px);
++    transform: translateZ(var(--hinge));
+   }
+ 
+-  @keyframes leafFlip {
+-    0% {
+-      opacity: 0.95;
+-      transform: rotateY(0deg);
+-    }
++  .leaf {
++    --hinge: calc(var(--t) / 2);
++    visibility: hidden;
++    transform: translateZ(var(--hinge));
++  }
+ 
+-    50% {
+-      opacity: 0.95;
+-      transform: rotateY(-95deg);
+-    }
++  .fan .page {
++    backface-visibility: visible;
++    -webkit-backface-visibility: visible;
++  }
+ 
+-    100% {
+-      opacity: 0;
+-      transform: rotateY(-175deg);
+-    }
++  .book3d .leaf-back,
++  .book3d .page-left {
++    transform: rotateY(180deg);
++  }
++
++  .book3d .page-left {
++    justify-content: center;
++    text-align: center;
++    background: linear-gradient(90deg, #f8f4eb 85%, #e5dec9 100%);
++    box-shadow: 0 0 45px rgba(255, 214, 150, 0.22);
++  }
++
++  .cover-front {
++    display: flex;
++    flex-direction: column;
++    justify-content: space-between;
++    text-align: center;
++    padding: 34px 18px 24px;
++    border-radius: 2px 5px 5px 2px;
++    color: var(--spine-text);
++    font-family: "Newsreader", Georgia, serif;
++    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.14) 5%, transparent 9%), var(--spine-bg);
++    border-bottom: 14px solid var(--spine-band);
++  }
++
++  .cover-front h3 {
++    font-size: 20px;
++    line-height: 1.25;
++  }
++
++  .cover-front p {
++    font-size: 13px;
++    font-style: italic;
++  }
++
++  .open-book-title {
++    font-size: 18px;
++    font-weight: 600;
++    color: #1c1917;
++    line-height: 1.3;
++  }
++
++  .book-rule {
++    width: 32px;
++    height: 1px;
++    background: #d6cfc2;
++    margin: 12px auto;
++  }
++
++  .open-book-author {
++    font-style: italic;
++    font-size: 13.5px;
++    color: #57534e;
+   }
+ 
+   .page-header-caps {
+@@ -1122,6 +1220,11 @@ strong {
+     text-decoration: underline;
+   }
+ 
++  .put-back-btn {
++    grid-column: -2 / -1;
++    justify-self: center;
++  }
++
+   /* Achievements & Education */
+   .edu-top {
+     display: flex;
+diff --git a/templates/index.html b/templates/index.html
+index b918936..de1dad8 100644
+--- a/templates/index.html
++++ b/templates/index.html
+@@ -322,9 +322,9 @@
+         <div class="shelf-wrap">
+           <div class="spines-row" id="bookSpines">
+             {% for book in data.bookshelf %}
+-            <button class="book-spine {% if loop.first %}active{% endif %}" data-book-idx="{{ loop.index0 }}"
++            <button class="book-spine{% if loop.last %} leaning{% endif %}" data-book-idx="{{ loop.index0 }}"
+               style="--spine-bg: {{ book.color }}; --spine-band: {{ book.band }}; --spine-text: {{ book.text_color }}; height: {{ book.height }}px;"
+-              title="Open {{ book.title }}">
++              title="Open {{ book.title }}" aria-label="Open {{ book.title }}">
+               <span class="spine-title">{{ book.spine_title }}</span>
+               <span class="spine-author">{{ book.spine_author }}</span>
+               <span class="spine-base"></span>
+@@ -334,26 +334,34 @@
+           <div class="wooden-shelf"></div>
+         </div>
+ 
+-        <div class="open-book-wrap" id="openBookWrap">
+-          <div class="open-book" id="openBook" title="Click to turn the page">
+-            <div class="book-page page-left">
+-              <div class="page-center">
+-                <h3 class="open-book-title" id="bookTitle"></h3>
+-                <div class="book-rule"></div>
+-                <p class="open-book-author" id="bookAuthor"></p>
+-              </div>
+-              <span class="page-hint">Click the book to turn the page</span>
+-            </div>
+-            <div class="book-spine-crease"></div>
+-            <div class="book-page page-right" id="bookRightPage">
+-              <div class="page-header-caps" id="bookHeaderCaps"></div>
+-              <blockquote class="book-quote" id="bookQuote"></blockquote>
+-              <div class="page-num" id="bookPageNum">1</div>
+-              <div class="turning-leaf" id="turningLeaf"></div>
++        <div class="book-slot" id="bookSlot">
++          <p class="slot-hint" id="slotHint">Pick a book off the shelf</p>
++        </div>
++
++        <div class="book3d" id="book3d" hidden>
++          <div class="face back"></div>
++          <div class="face spine"><span class="spine-title" id="flySpineTitle"></span><span class="spine-author" id="flySpineAuthor"></span><span class="spine-base"></span></div>
++          <div class="face edge edge-right"></div>
++          <div class="face edge edge-top"></div>
++          <div class="face edge edge-bottom"></div>
++          <div class="face page page-right">
++            <div class="page-header-caps" id="bookHeaderCaps"></div>
++            <blockquote class="book-quote" id="bookQuote" aria-live="polite"></blockquote>
++            <div class="page-num" id="bookPageNum"></div>
++          </div>
++          <div class="leaf" id="turningLeaf"><div class="face page leaf-front"></div><div class="face page leaf-back"></div></div>
++          <div class="leaf fan"><div class="face page"></div></div>
++          <div class="leaf fan"><div class="face page"></div></div>
++          <div class="cover" id="bookCover">
++            <div class="face cover-front"><h3 id="coverTitle"></h3><p id="coverAuthor"></p></div>
++            <div class="face page page-left">
++              <h3 class="open-book-title" id="bookTitle"></h3>
++              <div class="book-rule"></div>
++              <p class="open-book-author" id="bookAuthor"></p>
+             </div>
+           </div>
+-          <button class="put-back-btn" id="putBookBackBtn">put it back</button>
+         </div>
++        <button class="put-back-btn" id="putBookBackBtn" hidden>Put it back</button>
+       </div>
+     </section>
+ 
